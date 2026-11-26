@@ -22,8 +22,11 @@ class OllamaProvider(Provider):
     def _body(self, messages, system, max_tokens, stream):
         msgs = ([{"role": "system", "content": system}] if system else []) + plain(messages)
         body = {"model": self.model, "messages": msgs, "stream": stream}
-        if max_tokens:
-            body["options"] = {"num_predict": max_tokens}
+        opts = {"num_predict": max_tokens} if max_tokens else {}
+        if os.environ.get("OLLAMA_TEMPERATURE"):  # 0이면 같은 질문에 늘 같은 답 (채점 비교용)
+            opts["temperature"] = float(os.environ["OLLAMA_TEMPERATURE"])
+        if opts:
+            body["options"] = opts
         return body
 
     def _post(self, body, stream=False):

@@ -55,3 +55,29 @@ python -m pytest tests
 1. `chunk(DOC, 100, overlap=30)`으로 겹치기를 넣으면 100자 결과가 몇 개로 바뀌나요?
 2. `search(q, k=1)`과 `k=4`를 비교해 보세요. 조각이 많을수록 늘 좋아지나요?
 3. 틀린 질문 하나를 골라 `results.json`의 `context`부터 보세요. 검색이 틀렸나요, 답이 틀렸나요?
+
+## 연습 문제 답 (롱폼 3편, 내 PC에서 직접 잰 숫자)
+
+같은 코드를 다시 돌리면 점수가 달라져요. Ollama는 temperature를 안 주면 0.8이라 매번 조금씩 다른 답을 골라요. 그래서 설정마다 5번 돌려 평균과 범위를 봐요.
+
+```bash
+EMBED=ollama LLM_PROVIDER=ollama python 03_exercises.py                       # 숙제 1~3 한 번씩 → exercises.json
+EMBED=ollama LLM_PROVIDER=ollama python 04_repeat.py --runs 5                  # 설정마다 5번 → repeat.json
+OLLAMA_TEMPERATURE=0 EMBED=ollama LLM_PROVIDER=ollama python 04_repeat.py --runs 1 --out repeat_t0.json
+EMBED=ollama LLM_PROVIDER=ollama python 04_repeat.py --quote --out repeat_quote.json   # 근거 문장을 같이 쓰게
+```
+
+| 설정 (질문 10개, 5번) | 맞힌 개수 | 평균 |
+|---|---|---|
+| 100자 | 6 · 5 · 6 · 6 · 7 | 6.0 |
+| 100자 + 겹침 30 | 8 · 7 · 8 · 7 · 8 | 7.6 |
+| 제목 단위, 조각 1개 | 8 · 8 · 7 · 7 · 8 | 7.6 |
+| 제목 단위, 조각 2개 | 8 · 9 · 8 · 8 · 8 | 8.2 |
+| 제목 단위, 조각 4개 | 9 · 8 · 8 · 7 · 8 | 8.0 |
+| 조각 2개 + "근거 문장을 같이 써" | 7 · 7 · 9 · 6 · 7 | 7.2 |
+
+1. 겹치기: 6.0 → 7.6. 범위(5~7, 7~8)가 안 겹치니 진짜 차이예요.
+2. 조각 개수: 1개 7.6, 2개 8.2, 4개 8.0. 차이가 범위 안이라 셋 다 비슷해요. 많이 붙이면 토큰 값만 늘어요.
+3. 검색 탓? 답 탓?: 정답 낱말이 찾은 조각 안에 있었던 게 10개 다예요(`exercises.json`의 `found`). 틀린 건 전부 답 쪽이에요. 신선식품은 "24시간"을 빼고 답하고, 쿠폰은 규정이 눈앞에 있는데 "모름"이라고 해요(qwen2.5:1.5b 한계).
+
+`OLLAMA_TEMPERATURE=0`이면 같은 질문에 늘 같은 답이 나와요. 비교용으로는 편하지만, 실제 서비스는 보통 0으로 두지 않아요.
