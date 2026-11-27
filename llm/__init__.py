@@ -10,7 +10,7 @@ from pathlib import Path
 from .base import Provider, Reply  # noqa: F401
 from .prices import cost  # noqa: F401
 
-DEFAULT_MODEL = {"claude": "claude-opus-5-5", "openai": "gpt-5-mini", "ollama": "qwen2.5:1.5b"}
+DEFAULT_MODEL = {"claude": "claude-opus-5-5", "openai": "gpt-5-mini", "ollama": "gemma4:e4b"}
 
 
 def get_provider(fixtures_dir=None) -> Provider:

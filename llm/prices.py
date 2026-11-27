@@ -5,6 +5,7 @@
 PRICES = {
     "claude-opus-5-5": (4.00, 20.00),  # Anthropic, 2026-11
     "gpt-5-mini": (0.25, 2.00),  # OpenAI 공식 가격표, 2026-11-10 확인
+    "gemma4:e4b": (0.0, 0.0),
     "qwen2.5:1.5b": (0.0, 0.0),  # Ollama 로컬 실행: API 비용 없음(전기·PC 자원만)
     "offline-example": (4.00, 20.00),  # 오프라인 예시는 opus-5-5 단가로 계산
 }

@@ -37,7 +37,7 @@ API 키가 없으면 예시 응답(오프라인)으로 돌아가서 흐름을 �
 |---|---|---|
 | offline | 키 없이 그대로 | 없음 (예시 응답, 실측 아님) |
 | openai | `OPENAI_API_KEY` | 유료 |
-| ollama | [Ollama](https://ollama.com) 설치 후 `ollama pull qwen2.5:1.5b`, `LLM_PROVIDER=ollama` | 없음 (내 컴퓨터) |
+| ollama | [Ollama](https://ollama.com) 설치 후 `ollama pull gemma4:e4b`, `LLM_PROVIDER=ollama` | 없음 (내 컴퓨터) |
 
 직접 고르려면 `LLM_PROVIDER=offline|openai|ollama`, 모델은 `LLM_MODEL`로 바꿉니다.
 

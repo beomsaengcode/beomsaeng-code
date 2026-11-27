@@ -1,5 +1,5 @@
 """Ollama (내 PC에서 도는 로컬 모델, 무료). 서버: http://localhost:11434
-켜기: ollama serve (또는 ollama 앱) · 모델 받기: ollama pull qwen2.5:1.5b
+켜기: ollama serve (또는 ollama 앱) · 모델 받기: ollama pull gemma4:e4b
 """
 
 import json
