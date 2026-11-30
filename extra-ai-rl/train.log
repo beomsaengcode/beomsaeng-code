@@ -1,0 +1,5 @@
+{'games': 1, 'train_sec': 0.0, 'train_steps': 4, 'eval_games': 100, 'mean_steps': 7.0, 'median_steps': 4.0, 'mean_dodged': 2.5, 'clear_rate': 0.0, 'visited_states': 1}
+{'games': 100, 'train_sec': 0.02, 'train_steps': 820, 'eval_games': 100, 'mean_steps': 7.7, 'median_steps': 6.0, 'mean_dodged': 2.9, 'clear_rate': 0.0, 'visited_states': 100}
+{'games': 1000, 'train_sec': 0.19, 'train_steps': 8580, 'eval_games': 100, 'mean_steps': 10.2, 'median_steps': 8.0, 'mean_dodged': 4.1, 'clear_rate': 0.0, 'visited_states': 956}
+{'games': 10000, 'train_sec': 3.36, 'train_steps': 179038, 'eval_games': 100, 'mean_steps': 44.3, 'median_steps': 34.0, 'mean_dodged': 21.1, 'clear_rate': 0.0, 'visited_states': 7220}
+{'games': 100000, 'train_sec': 94.42, 'train_steps': 5658258, 'eval_games': 100, 'mean_steps': 954.1, 'median_steps': 1000.0, 'mean_dodged': 476.9, 'clear_rate': 0.9, 'visited_states': 18855}
