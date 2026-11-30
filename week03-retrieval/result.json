@@ -1,0 +1,92 @@
+[
+ {
+  "q": "신선식품은 언제 환불돼요?",
+  "gold": "규정-05",
+  "vector": 1,
+  "keyword": 6,
+  "hybrid": 4,
+  "vector_top": "규정-05",
+  "hybrid_top": "상품FAQ-46"
+ },
+ {
+  "q": "단순 변심 반품 배송비 얼마예요?",
+  "gold": "규정-05",
+  "vector": 1,
+  "keyword": 1,
+  "hybrid": 1,
+  "vector_top": "규정-05",
+  "hybrid_top": "규정-05"
+ },
+ {
+  "q": "제주도 배송은 며칠 걸려요?",
+  "gold": "규정-04",
+  "vector": 1,
+  "keyword": 1,
+  "hybrid": 1,
+  "vector_top": "규정-04",
+  "hybrid_top": "규정-04"
+ },
+ {
+  "q": "오후 3시에 주문하면 언제 보내요?",
+  "gold": "규정-04",
+  "vector": 1,
+  "keyword": 1,
+  "hybrid": 1,
+  "vector_top": "규정-04",
+  "hybrid_top": "규정-04"
+ },
+ {
+  "q": "상담원은 몇 시까지 상담해요?",
+  "gold": "규정-11",
+  "vector": 1,
+  "keyword": 1,
+  "hybrid": 1,
+  "vector_top": "규정-11",
+  "hybrid_top": "규정-11"
+ },
+ {
+  "q": "쿠폰 두 장 같이 써도 돼요?",
+  "gold": "규정-08",
+  "vector": 1,
+  "keyword": 22,
+  "hybrid": 6,
+  "vector_top": "규정-08",
+  "hybrid_top": "이벤트-09"
+ },
+ {
+  "q": "적립금은 언제 사라져요?",
+  "gold": "규정-08",
+  "vector": 1,
+  "keyword": 1,
+  "hybrid": 1,
+  "vector_top": "규정-08",
+  "hybrid_top": "규정-08"
+ },
+ {
+  "q": "골드 회원 기준이 얼마예요?",
+  "gold": "규정-09",
+  "vector": 1,
+  "keyword": 1,
+  "hybrid": 1,
+  "vector_top": "규정-09",
+  "hybrid_top": "규정-09"
+ },
+ {
+  "q": "할부는 얼마 이상부터 돼요?",
+  "gold": "규정-07",
+  "vector": 1,
+  "keyword": 1,
+  "hybrid": 1,
+  "vector_top": "규정-07",
+  "hybrid_top": "규정-07"
+ },
+ {
+  "q": "계좌이체는 언제까지 입금해야 해요?",
+  "gold": "규정-07",
+  "vector": 1,
+  "keyword": 1,
+  "hybrid": 1,
+  "vector_top": "규정-07",
+  "hybrid_top": "규정-07"
+ }
+]
