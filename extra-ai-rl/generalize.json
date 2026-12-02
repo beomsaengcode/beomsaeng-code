@@ -1,0 +1,70 @@
+{
+ "bricks": {
+  "easy": [
+   1,
+   3
+  ],
+  "hard": [
+   4,
+   5
+  ]
+ },
+ "eval_games": 100,
+ "eval_cap": 1000,
+ "results": [
+  {
+   "train": "easy",
+   "games": 100000,
+   "train_sec": 95.2,
+   "seen_states": 54491,
+   "easy": {
+    "mean_steps": 954.1,
+    "mean_dodged": 476.9,
+    "clear": 90,
+    "unseen_rate": 0.0
+   },
+   "hard": {
+    "mean_steps": 3.1,
+    "mean_dodged": 0.6,
+    "clear": 0,
+    "unseen_rate": 1.0
+   }
+  },
+  {
+   "train": "hard",
+   "games": 100000,
+   "train_sec": 28.2,
+   "seen_states": 43708,
+   "easy": {
+    "mean_steps": 7.0,
+    "mean_dodged": 2.5,
+    "clear": 0,
+    "unseen_rate": 1.0
+   },
+   "hard": {
+    "mean_steps": 67.2,
+    "mean_dodged": 32.6,
+    "clear": 0,
+    "unseen_rate": 0.0
+   }
+  },
+  {
+   "train": "mixed",
+   "games": 100000,
+   "train_sec": 52.4,
+   "seen_states": 94137,
+   "easy": {
+    "mean_steps": 926.9,
+    "mean_dodged": 463.3,
+    "clear": 83,
+    "unseen_rate": 0.0
+   },
+   "hard": {
+    "mean_steps": 36.5,
+    "mean_dodged": 17.2,
+    "clear": 0,
+    "unseen_rate": 0.006
+   }
+  }
+ ]
+}

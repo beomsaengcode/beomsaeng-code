@@ -20,8 +20,9 @@ def spread(mask: int) -> int:
 
 
 class Game:
-    def __init__(self, seed: int):
+    def __init__(self, seed: int, bricks: tuple[int, int] = (1, 3)):
         self.rng = np.random.default_rng(seed)
+        self.bricks = bricks  # 줄마다 벽돌 몇 개 (최소, 최대)
         self.rows = [0, 0]  # rows[t] = 시각 t에 AI 줄에 닿는 벽돌 (비트 하나 = 칸 하나)
         self.can = 1 << START_X  # 시각 len(rows)-1 에 살아 있을 수 있는 칸들
         self.can = spread(self.can)
@@ -37,7 +38,7 @@ class Game:
                 mask = 0
             else:
                 while True:
-                    k = int(self.rng.integers(1, 4))
+                    k = int(self.rng.integers(self.bricks[0], self.bricks[1] + 1))
                     cols = self.rng.choice(W, size=k, replace=False)
                     mask = int(sum(1 << int(c) for c in cols))
                     if reach & ~mask:
