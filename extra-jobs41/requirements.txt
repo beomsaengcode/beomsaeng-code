@@ -1,0 +1,6 @@
+fastapi==0.136.*
+uvicorn==0.46.*
+langchain-core==1.8.5
+langchain-ollama==1.2.0
+langchain-text-splitters==1.2.0
+numpy==2.*
