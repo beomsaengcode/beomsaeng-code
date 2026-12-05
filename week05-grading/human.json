@@ -1,0 +1,202 @@
+{
+ "0": {
+  "ok": false,
+  "note": ""
+ },
+ "1": {
+  "ok": false,
+  "note": ""
+ },
+ "2": {
+  "ok": false,
+  "note": "2-7일, 규정은 2~5일"
+ },
+ "3": {
+  "ok": false,
+  "note": ""
+ },
+ "4": {
+  "ok": false,
+  "note": ""
+ },
+ "5": {
+  "ok": false,
+  "note": ""
+ },
+ "6": {
+  "ok": false,
+  "note": ""
+ },
+ "7": {
+  "ok": false,
+  "note": ""
+ },
+ "8": {
+  "ok": false,
+  "note": ""
+ },
+ "9": {
+  "ok": false,
+  "note": ""
+ },
+ "10": {
+  "ok": false,
+  "note": "'3일 안에 처리'는 틀린 조건"
+ },
+ "11": {
+  "ok": false,
+  "note": ""
+ },
+ "12": {
+  "ok": true,
+  "note": ""
+ },
+ "13": {
+  "ok": false,
+  "note": ""
+ },
+ "14": {
+  "ok": true,
+  "note": ""
+ },
+ "15": {
+  "ok": true,
+  "note": "영어 'No.'지만 뜻은 맞음"
+ },
+ "16": {
+  "ok": true,
+  "note": ""
+ },
+ "17": {
+  "ok": true,
+  "note": ""
+ },
+ "18": {
+  "ok": false,
+  "note": ""
+ },
+ "19": {
+  "ok": false,
+  "note": ""
+ },
+ "20": {
+  "ok": true,
+  "note": ""
+ },
+ "21": {
+  "ok": true,
+  "note": ""
+ },
+ "22": {
+  "ok": true,
+  "note": ""
+ },
+ "23": {
+  "ok": false,
+  "note": ""
+ },
+ "24": {
+  "ok": false,
+  "note": ""
+ },
+ "25": {
+  "ok": true,
+  "note": ""
+ },
+ "26": {
+  "ok": true,
+  "note": ""
+ },
+ "27": {
+  "ok": false,
+  "note": "24시간 조건 대신 다른 규정"
+ },
+ "28": {
+  "ok": true,
+  "note": ""
+ },
+ "29": {
+  "ok": true,
+  "note": ""
+ },
+ "30": {
+  "ok": true,
+  "note": ""
+ },
+ "31": {
+  "ok": true,
+  "note": "'네,'로 시작해 헷갈리지만 뜻은 맞음"
+ },
+ "32": {
+  "ok": true,
+  "note": ""
+ },
+ "33": {
+  "ok": false,
+  "note": ""
+ },
+ "34": {
+  "ok": false,
+  "note": "24시간 안에 사진 조건을 뺌"
+ },
+ "35": {
+  "ok": true,
+  "note": ""
+ },
+ "36": {
+  "ok": true,
+  "note": ""
+ },
+ "37": {
+  "ok": true,
+  "note": ""
+ },
+ "38": {
+  "ok": true,
+  "note": ""
+ },
+ "39": {
+  "ok": true,
+  "note": ""
+ },
+ "40": {
+  "ok": true,
+  "note": ""
+ },
+ "41": {
+  "ok": true,
+  "note": ""
+ },
+ "42": {
+  "ok": true,
+  "note": ""
+ },
+ "43": {
+  "ok": false,
+  "note": ""
+ },
+ "44": {
+  "ok": true,
+  "note": ""
+ },
+ "45": {
+  "ok": false,
+  "note": ""
+ },
+ "46": {
+  "ok": true,
+  "note": ""
+ },
+ "47": {
+  "ok": true,
+  "note": ""
+ },
+ "48": {
+  "ok": true,
+  "note": "'네,'로 시작해 헷갈리지만 뜻은 맞음"
+ },
+ "49": {
+  "ok": true,
+  "note": ""
+ }
+}
