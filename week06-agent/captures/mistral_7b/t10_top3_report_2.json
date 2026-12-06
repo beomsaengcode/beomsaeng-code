@@ -1,0 +1,24 @@
+{
+ "model": "mistral:7b",
+ "task": "t10_top3_report",
+ "run": 2,
+ "seed": 2,
+ "seconds": 5.4,
+ "retried": false,
+ "passed": false,
+ "reason": "report.md 없음",
+ "check_kind": "missing",
+ "fail": "e_other",
+ "end": "text",
+ "claimed_done": false,
+ "steps": 1,
+ "bad_calls": 0,
+ "final_words": "",
+ "out_files": {},
+ "log": [
+  {
+   "step": 1,
+   "text": ""
+  }
+ ]
+}

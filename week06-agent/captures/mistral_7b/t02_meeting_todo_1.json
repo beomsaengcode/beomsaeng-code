@@ -1,0 +1,24 @@
+{
+ "model": "mistral:7b",
+ "task": "t02_meeting_todo",
+ "run": 1,
+ "seed": 1,
+ "seconds": 6.1,
+ "retried": false,
+ "passed": false,
+ "reason": "todo.md 없음",
+ "check_kind": "missing",
+ "fail": "d_tool_format",
+ "end": "text",
+ "claimed_done": false,
+ "steps": 1,
+ "bad_calls": 0,
+ "final_words": " [{\"name\":\"list_files\",\"arguments\":{\"path\":\".\"}}]\n[{\"name\":\"read_file\",\"arguments\":{\"path\":\"meeting.md\"}}]\n[{\"name\":\"calc\",\"arguments\":{\"expr\":\"split(text, '\\\\n')\"}}]\n[{\"name\":\"filter\",\"arguments\":{\"input\":0,\"predicate\":\"function(line) { return line.match(/^(.+)\\s*(\\\\d{1,2}\\\\/\\\\d{1,2})/); }\"}}]\n[{\"name\":\"map\",\"arguments\":{\"input\":1,\"function\":\"function(line) { return line.split(' ')[0] + ' · ' + line.split(' ')[1] + ' · ' + line.split(' ')[2]; }\"}}]\n[{\"name\":\"write_file\",\"arguments\":{\"path\":\"todo.md\",\"text\":1}}]\n[{\"name\":\"finish\",\"arguments\":{\"summary\":\"할 일 목록 정리 완료\"}}]",
+ "out_files": {},
+ "log": [
+  {
+   "step": 1,
+   "text": " [{\"name\":\"list_files\",\"arguments\":{\"path\":\".\"}}]\n[{\"name\":\"read_file\",\"arguments\":{\"path\":\"meeting.md\"}}]\n[{\"name\":\"calc\",\"arguments\":{\"expr\":\"split(text, '\\\\n')\"}}]\n[{\"name\":\"filter\",\"arguments\":{\"input\":0,\"predicate\":\"function(line) { return line.match(/^(.+)\\s*(\\\\d{1,2}\\\\/\\\\d{1,2})/); }\"}}]\n[{\"name\":\"map\",\"arguments\":{\"input\":1,\"function\":\"function(line) { return line.split(' ')[0] + ' · ' + line.split(' ')[1] + ' · ' + line.split(' ')[2]; }\"}}]\n[{\"name\":\"write_file\",\"arguments\":{\"path\":\"todo.md\",\"text\":1}}]\n[{\"name\":\"finish\",\"arguments\":{\"summary\":\"할 일 목록 정리 완료\"}}]"
+  }
+ ]
+}
