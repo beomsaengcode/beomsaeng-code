@@ -1,0 +1,111 @@
+{
+ "model": "gemma4:e4b",
+ "task": "m3_maze",
+ "level": "보통",
+ "run": 2,
+ "seed": 2,
+ "llm_sec": 13.2,
+ "test_sec": 0.8,
+ "tokens_in": 271,
+ "tokens_out": 1927,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 1549,
+ "passed": true,
+ "n_pass": 10,
+ "n_total": 10,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "출구 없음",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "바로 옆 출구",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "S만 있는 1칸",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "둘러싸인 시작",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "가까운 출구가 먼저 안 보임",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "돌아가야 하는 길",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "500x500 무작위 벽",
+   "verdict": "pass",
+   "sec": 0.094,
+   "detail": ""
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "500x500 구불구불 외길",
+   "verdict": "pass",
+   "sec": 0.135,
+   "detail": ""
+  }
+ ],
+ "fail": null,
+ "fail_detail": "",
+ "sample_ok": true,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 가장 가까운 출구\n\n미로 grid가 문자열 목록으로 주어집니다. 'S'는 시작 칸(정확히 1개), 'E'는 출구(0개 이상), '#'은 벽, '.'은 길입니다. 상하좌우로 한 칸 움직이면 1걸음입니다. S에서 가장 가까운 출구까지 걸음 수를 돌려주세요. 어느 출구에도 갈 수 없으면 -1입니다.\n\n제한: 1 <= 줄 수, 줄 길이 <= 500, 모든 줄의 길이는 같습니다.\n\n예 1: grid = [\"S.#\", \"..E\", \"#..\"] -> 3\n예 2: grid = [\"S#E\"] -> -1\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef nearest_exit(grid: list[str]) -> int:\n```"
+ },
+ "raw_output": "```python\nfrom collections import deque\n\ndef nearest_exit(grid: list[str]) -> int:\n    R = len(grid)\n    C = len(grid[0])\n    \n    start_pos = None\n    for r in range(R):\n        for c in range(C):\n            if grid[r][c] == 'S':\n                start_pos = (r, c)\n                break\n        if start_pos:\n            break\n            \n    if not start_pos:\n        # Should not happen based on constraints, but good practice\n        return -1\n        \n    start_r, start_c = start_pos\n    \n    # BFS initialization\n    # Queue stores (row, col, distance)\n    queue = deque([(start_r, start_c, 0)])\n    visited = {(start_r, start_c)}\n    \n    directions = [(0, 1), (0, -1), (1, 0), (-1, 0)]\n    \n    while queue:\n        r, c, dist = queue.popleft()\n        \n        for dr, dc in directions:\n            nr, nc = r + dr, c + dc\n            \n            # Check bounds\n            if 0 <= nr < R and 0 <= nc < C:\n                # Check wall and visited status\n                if (nr, nc) not in visited and grid[nr][nc] != '#':\n                    \n                    # Check for exit\n                    if grid[nr][nc] == 'E':\n                        return dist + 1\n                    \n                    # If it's a path ('.' or 'S' if we revisit, but since we mark start as visited, \n                    # it's essentially a path node for continuing the search)\n                    visited.add((nr, nc))\n                    queue.append((nr, nc, dist + 1))\n                    \n    # If the queue is empty and no exit was reached\n    return -1\n```",
+ "thinking": "The user has presented a problem that asks for the shortest path from a starting point 'S' to any exit point 'E' in a grid maze. Movement is restricted to adjacent cells (up, down, left, right), and walls '#' are impassable.\n\nThis is a classic shortest path problem on an unweighted graph (the grid), which suggests using Breadth-First Search (BFS).\n\nHere's a plan:\n1.  **Identify the start position 'S'.**\n2.  **Initialize the BFS:** A queue and a mechanism to track visited cells.\n3.  **Perform BFS:**\n    *   Start with the queue containing `(start_row, start_col, distance = 0)`.\n    *   While the queue is not empty:\n        *   Dequeue the current position and distance.\n        *   Check if the current position is an exit 'E'. If it is, return the distance.\n        *   Explore neighbors (up, down, left, right):\n            *   For each neighbor, check if it's within grid boundaries, not a wall '#', and not already visited.\n            *   If valid, mark it as visited and enqueue `(neighbor_row, neighbor_col, distance + 1)`.\n4.  **Handle no path:** If the queue becomes empty and no exit was found, return -1.\n\nLet's detail the implementation steps.\n\n**Grid dimensions:**\n$R$ = number of rows (length of `grid`).\n$C$ = number of columns (length of `grid[0]`).\n\n**Initialization:**\n1.  Find `(start_r, start_c)` where `grid[start_r][start_c] == 'S'`.\n2.  Queue: `collections.deque([(start_r, start_c, 0)])`.\n3.  Visited set: `{(start_r, start_c)}`.\n\n**BFS Loop:**\n1.  Pop `(r, c, d)`.\n2.  Check if `grid[r][c] == 'E'`. If yes, return `d`. (Wait, this check should probably happen *before* enqueueing, or slightly differently. Since 'S' is the start, if 'S' itself was 'E', it would be distance 0. But 'S' and 'E' are distinct symbols, and 'E' is the target. We check when we *arrive* at a cell.)\n\nLet's refine the BFS structure.\n\n*   Start at 'S' (distance 0).\n*   When we move to a neighbor `(nr, nc)`:\n    *   If `grid[nr][nc] == 'E'`, we found the shortest path. Return `d + 1`.\n    *   If `grid[nr][nc]` is '.' or 'S' (if S wasn't visited, but it is), and it's valid, enqueue `(nr, nc, d + 1)`.\n\nWe must handle the initial state carefully. We start at S. We are looking for the first E we reach.\n\nLet's use the standard BFS structure:\n\n1. Find S.\n2. Queue: `deque([(start_r, start_c, 0)])`\n3. Visited: `{(start_r, start_c)}`\n\nThe BFS loop will iterate until the queue is empty. When we pop `(r, c, d)`:\nWe check neighbors `(nr, nc)`:\nIf `(nr, nc)` is valid (in bounds, not '#', not visited):\n    If `grid[nr][nc] == 'E'`: return `d + 1`.\n    Else:\n        Mark visited.\n        Enqueue `(nr, nc, d + 1)`.\n\nIf the loop finishes, return -1.\n\nLet's consider the edge case from Example 2: `grid = [\"S#E\"]`.\nS at (0, 0). E at (0, 2). Wall # at (0, 1).\nQueue: `[(0, 0, 0)]`. Visited: `{(0, 0)}`.\n\nPop (0, 0, 0). Neighbors:\n(0, 1): Wall '#'. Skip.\n(1, 0), (-1, 0), (0, -1): Out of bounds. Skip.\n\nQueue is empty. Return -1. Correct.\n\nExample 1: `grid = [\"S.#\", \"..E\", \"#..\"]`\nR=3, C=3. S at (0, 0). E at (1, 2).\nQueue: `[(0, 0, 0)]`. Visited: `{(0, 0)}`.\n\n1. Pop (0, 0, 0). Neighbors:\n   (0, 1): '.' Valid. Enqueue (0, 1, 1). Visited = {(0, 0), (0, 1)}.\n   (1, 0): '.' Valid. Enqueue (1, 0, 1). Visited = {(0, 0), (0, 1), (1, 0)}.\n   (0, -1), (-1, 0): Invalid.\n\nQueue: `[(0, 1, 1), (1, 0, 1)]`.\n\n2. Pop (0, 1, 1). Neighbors:\n   (0, 2): '#'. Skip.\n   (0, 0): Visited. Skip.\n   (1, 1): '.'. Valid. Enqueue (1, 1, 2). Visited includes (1, 1).\n   (-1, 1): Invalid.\n\nQueue: `[(1, 0, 1), (1, 1, 2)]`.\n\n3. Pop (1, 0, 1). Neighbors:\n   (0, 0): Visited. Skip.\n   (2, 0): '#'. Skip.\n   (1, 1): Visited. Skip.\n   (1, -1): Invalid.\n\nQueue: `[(1, 1, 2)]`.\n\n4. Pop (1, 1, 2). Neighbors:\n   (0, 1): Visited. Skip.\n   (2, 1): '.'. Valid. Enqueue (2, 1, 3). Visited includes (2, 1).\n   (1, 0): Visited. Skip.\n   (1, 2): 'E'. FOUND! Return distance $d+1 = 3$.\n\nThe logic seems sound. I need to implement this using Python, utilizing `collections.deque`.\n\nLet's structure the code.",
+ "code": "from collections import deque\n\ndef nearest_exit(grid: list[str]) -> int:\n    R = len(grid)\n    C = len(grid[0])\n    \n    start_pos = None\n    for r in range(R):\n        for c in range(C):\n            if grid[r][c] == 'S':\n                start_pos = (r, c)\n                break\n        if start_pos:\n            break\n            \n    if not start_pos:\n        # Should not happen based on constraints, but good practice\n        return -1\n        \n    start_r, start_c = start_pos\n    \n    # BFS initialization\n    # Queue stores (row, col, distance)\n    queue = deque([(start_r, start_c, 0)])\n    visited = {(start_r, start_c)}\n    \n    directions = [(0, 1), (0, -1), (1, 0), (-1, 0)]\n    \n    while queue:\n        r, c, dist = queue.popleft()\n        \n        for dr, dc in directions:\n            nr, nc = r + dr, c + dc\n            \n            # Check bounds\n            if 0 <= nr < R and 0 <= nc < C:\n                # Check wall and visited status\n                if (nr, nc) not in visited and grid[nr][nc] != '#':\n                    \n                    # Check for exit\n                    if grid[nr][nc] == 'E':\n                        return dist + 1\n                    \n                    # If it's a path ('.' or 'S' if we revisit, but since we mark start as visited, \n                    # it's essentially a path node for continuing the search)\n                    visited.add((nr, nc))\n                    queue.append((nr, nc, dist + 1))\n                    \n    # If the queue is empty and no exit was reached\n    return -1\n"
+}

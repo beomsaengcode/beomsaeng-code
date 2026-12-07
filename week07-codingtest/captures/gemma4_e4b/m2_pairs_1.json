@@ -1,0 +1,111 @@
+{
+ "model": "gemma4:e4b",
+ "task": "m2_pairs",
+ "level": "보통",
+ "run": 1,
+ "seed": 1,
+ "llm_sec": 14.7,
+ "test_sec": 1.9,
+ "tokens_in": 285,
+ "tokens_out": 2089,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 1089,
+ "passed": true,
+ "n_pass": 10,
+ "n_total": 10,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "빈 배열",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "물건 하나",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "같은 가격 넷",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "합이 딱 예산",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "아주 큰 가격",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "아무것도 못 삼",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "20만 무작위",
+   "verdict": "pass",
+   "sec": 0.023,
+   "detail": ""
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "20만 개 모두 1원",
+   "verdict": "pass",
+   "sec": 0.022,
+   "detail": ""
+  }
+ ],
+ "fail": null,
+ "fail_detail": "",
+ "sample_ok": true,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 예산 안에서 두 개 사기\n\nprices[i]는 i번 물건의 가격입니다. 서로 다른 물건 두 개(i < j)를 골라 가격 합이 budget 이하가 되는 쌍이 몇 개인지 돌려주세요.\n\n제한: 0 <= len(prices) <= 200,000, 1 <= prices[i] <= 1,000,000,000, 1 <= budget <= 2,000,000,000\n\n예 1: prices = [3, 1, 4, 2], budget = 5 -> 4\n예 2: prices = [10, 20], budget = 5 -> 0\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef count_affordable_pairs(prices: list[int], budget: int) -> int:\n```"
+ },
+ "raw_output": "```python\ndef count_affordable_pairs(prices: list[int], budget: int) -> int:\n    \"\"\"\n    예산 안에서 서로 다른 두 물건의 가격 합이 budget 이하가 되는 쌍의 개수를 셉니다.\n    \n    시간 복잡도: O(N log N)\n    \"\"\"\n    N = len(prices)\n    if N < 2:\n        return 0\n    \n    # 1. 정렬을 수행합니다. (O(N log N))\n    prices.sort()\n    \n    count = 0\n    \n    # 2. 투 포인터(Two Pointers) 기법을 사용합니다. (O(N))\n    left = 0\n    right = N - 1\n    \n    while left < right:\n        current_sum = prices[left] + prices[right]\n        \n        if current_sum <= budget:\n            # prices[left]와 prices[right]의 합이 예산 이하인 경우:\n            # prices[left]는 prices[right] 뿐만 아니라, prices[right-1], ..., prices[left+1]과 \n            #도 합이 예산 이하가 됩니다. (왜냐하면 배열이 정렬되어 있으므로)\n            # 따라서 prices[left]가 만들 수 있는 가능한 쌍의 개수는 (right - left) 개입니다.\n            count += (right - left)\n            \n            # 다음 쌍을 찾기 위해 left 포인터를 이동시킵니다.\n            left += 1\n        else:\n            # 합이 예산을 초과하는 경우:\n            # 현재 prices[right]는 prices[left]와 합이 초과하므로, \n            # 더 작은 합을 만들기 위해 prices[right]를 줄여야 합니다.\n            right -= 1\n            \n    return count\n```",
+ "thinking": "Here's a thinking process for solving this problem:\n\n1.  **Understanding the Goal:** The task is to count the number of pairs of distinct items $(i, j)$ where $i < j$ such that the sum of their prices, $prices[i] + prices[j]$, is less than or equal to `budget`.\n\n2.  **Analyzing Constraints:**\n    *   $N = \\text{len}(prices)$ is up to $200,000$.\n    *   Prices and Budget are large (up to $10^9$ or $2 \\times 10^9$), so standard integer types (Python handles large integers automatically) are fine, but we must be mindful of the time complexity.\n    *   Time limit is 2 seconds.\n\n3.  **Initial Approach (Brute Force):**\n    *   Iterate through all possible pairs $(i, j)$ where $i < j$.\n    *   Check if $prices[i] + prices[j] \\le budget$.\n    *   Time Complexity: $O(N^2)$.\n    *   With $N=200,000$, $N^2 = 4 \\times 10^{10}$. This is far too slow for a 2-second limit. We need an $O(N \\log N)$ or $O(N)$ solution.\n\n4.  **Optimization Strategy (Sorting + Two Pointers/Binary Search):**\n    *   When dealing with pair sums in an array, sorting is often the key to achieving better complexity.\n    *   Let's sort the `prices` array first. Let the sorted array be $P'$. Sorting takes $O(N \\log N)$.\n    *   Now, we are looking for pairs $(P'[i], P'[j])$ such that $i < j$ and $P'[i] + P'[j] \\le \\text{budget}$.\n\n5.  **Implementing the Two Pointers Technique:**\n    *   Since the array $P'$ is sorted, we can use the two-pointer approach.\n    *   Initialize one pointer, `left`, at the start (index 0).\n    *   Initialize another pointer, `right`, at the end (index $N-1$).\n    *   Initialize a counter `count` to 0.\n\n    *   **Loop Condition:** While `left < right`:\n        *   **Check the Sum:** Calculate $S = P'[left] + P'[right]$.\n        *   **Case 1: $S \\le \\text{budget}$ (The pair works)**\n            *   If the pair $(P'[left], P'[right])$ works, then because $P'$ is sorted, *any* element between `left` and `right` (i.e., $P'[k]$ where $left < k \\le right$) combined with $P'[left]$ will also satisfy the condition $P'[left] + P'[k] \\le S \\le \\text{budget}$ (Wait, this logic is slightly flawed for the typical two-pointer application, let's refine it).\n\n            *   *Refining the logic for $S \\le \\text{budget}$:* If $P'[left] + P'[right] \\le \\text{budget}$, then $P'[left]$ can be paired successfully with $P'[right]$ *and* with every element between $P'[left+1]$ and $P'[right-1]$. No, that's complex.\n\n            *   *Let's stick to the standard two-pointer technique where we fix one side and count the possibilities on the other.*\n\n            *   If $P'[left] + P'[right] \\le \\text{budget}$:\n                *   This means $P'[left]$ can be paired with $P'[right]$, $P'[right-1]$, ..., all the way down to $P'[left+1]$.\n                *   The number of elements that $P'[left]$ can pair with to the right (from $P'[left+1]$ to $P'[right]$) is `right - left`.\n                *   We add `right - left` to the `count`.\n                *   Since we have counted all possible pairs involving $P'[left]$ that meet the condition, we move `left` forward: `left += 1`.\n\n        *   **Case 2: $S > \\text{budget}$ (The pair is too expensive)**\n            *   If the sum is too high, we must decrease the sum. Since the array is sorted, we move the right pointer inward: `right -= 1$.\n\n6.  **Walkthrough Example (P' = [1, 2, 3, 4], Budget = 5):**\n    *   $N=4$. `left = 0` (value 1), `right = 3` (value 4). `count = 0`.\n    *   **Iteration 1:** $1 + 4 = 5$. $5 \\le 5$. (Case 1)\n        *   Count += $(3 - 0) = 3$. (Pairs: (1, 4), (1, 3), (1, 2)).\n        *   `left = 1` (value 2).\n    *   **Iteration 2:** $2 + 4 = 6$. $6 > 5$. (Case 2)\n        *   `right = 2` (value 3).\n    *   **Iteration 3:** $2 + 3 = 5$. $5 \\le 5$. (Case 1)\n        *   Count += $(2 - 1) = 1$. (Pair: (2, 3)).\n        *   `left = 2` (value 3).\n    *   **Iteration 4:** `left = 2`, `right = 2`. Loop terminates (`left < right` is false).\n\n    *   Total count = $3 + 1 = 4$. (Matches Example 1: [3, 1, 4, 2], Budget = 5 -> 4).\n\n7.  **Complexity Analysis:**\n    *   Sorting: $O(N \\log N)$.\n    *   Two Pointers: $O(N)$ because `left` only moves up and `right` only moves down, and they never cross more than $N$ times.\n    *   Overall Complexity: $O(N \\log N)$. This is efficient enough for $N=200,000$.\n\n8.  **Final Code Structure (Python Implementation):** Use the sorted approach and two pointers. Remember to handle the edge case where the input list might be empty or too short (though the constraints suggest $N \\ge 0$, and if $N < 2$, the count must be 0). The two-pointer structure inherently handles $N<2$. (If $N=1$, `left=0`, `right=0`, loop doesn't run, count is 0).\n\n(Self-Correction Check: If prices = [1, 1, 1], budget = 2.\nL=0 (1), R=2 (1). Sum = 2. <= 2. Count += (2-0) = 2. L=1.\nL=1 (1), R=2 (1). Sum = 2. <= 2. Count += (2-1) = 1. L=2.\nL=2, R=2. Stop. Total count = 3. Pairs are (0, 1), (0, 2), (1, 2). Correct.)",
+ "code": "def count_affordable_pairs(prices: list[int], budget: int) -> int:\n    \"\"\"\n    예산 안에서 서로 다른 두 물건의 가격 합이 budget 이하가 되는 쌍의 개수를 셉니다.\n    \n    시간 복잡도: O(N log N)\n    \"\"\"\n    N = len(prices)\n    if N < 2:\n        return 0\n    \n    # 1. 정렬을 수행합니다. (O(N log N))\n    prices.sort()\n    \n    count = 0\n    \n    # 2. 투 포인터(Two Pointers) 기법을 사용합니다. (O(N))\n    left = 0\n    right = N - 1\n    \n    while left < right:\n        current_sum = prices[left] + prices[right]\n        \n        if current_sum <= budget:\n            # prices[left]와 prices[right]의 합이 예산 이하인 경우:\n            # prices[left]는 prices[right] 뿐만 아니라, prices[right-1], ..., prices[left+1]과 \n            #도 합이 예산 이하가 됩니다. (왜냐하면 배열이 정렬되어 있으므로)\n            # 따라서 prices[left]가 만들 수 있는 가능한 쌍의 개수는 (right - left) 개입니다.\n            count += (right - left)\n            \n            # 다음 쌍을 찾기 위해 left 포인터를 이동시킵니다.\n            left += 1\n        else:\n            # 합이 예산을 초과하는 경우:\n            # 현재 prices[right]는 prices[left]와 합이 초과하므로, \n            # 더 작은 합을 만들기 위해 prices[right]를 줄여야 합니다.\n            right -= 1\n            \n    return count\n"
+}

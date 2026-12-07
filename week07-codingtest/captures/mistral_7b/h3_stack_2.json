@@ -1,0 +1,111 @@
+{
+ "model": "mistral:7b",
+ "task": "h3_stack",
+ "level": "어려움",
+ "run": 2,
+ "seed": 2,
+ "llm_sec": 7.5,
+ "test_sec": 0.9,
+ "tokens_in": 450,
+ "tokens_out": 416,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 327,
+ "passed": false,
+ "n_pass": 3,
+ "n_total": 10,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 3, 낸 답 1"
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 2, 낸 답 1"
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "빈 목록",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "하나",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "가로가 모두 같음",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 3, 낸 답 1"
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "세로가 모두 같음",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 3, 낸 답 1"
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "엇갈림",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "같은 가로 섞임",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 4, 낸 답 1"
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "20만 무작위",
+   "verdict": "wrong_answer",
+   "sec": 0.175,
+   "detail": "정답 887, 낸 답 1"
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "20만 개 같은 상자",
+   "verdict": "wrong_answer",
+   "sec": 0.012,
+   "detail": "정답 200000, 낸 답 1"
+  }
+ ],
+ "fail": "wrong_answer",
+ "fail_detail": "예 1: 정답 3, 낸 답 1",
+ "sample_ok": false,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 상자 쌓기 (같은 크기 허용)\n\nboxes[i] = [w, h]는 상자의 가로와 세로입니다. 상자는 돌릴 수 없습니다. 상자 A 위에 상자 B를 올리려면 B의 가로 <= A의 가로, B의 세로 <= A의 세로여야 합니다 (같아도 됩니다). 상자를 골라 한 줄로 쌓을 때 최대 몇 개까지 쌓을 수 있는지 돌려주세요.\n\n제한: 0 <= len(boxes) <= 200,000, 1 <= w, h <= 1,000,000,000\n\n예 1: boxes = [[3, 3], [1, 2], [2, 1], [2, 2]] -> 3\n예 2: boxes = [[5, 5], [5, 5]] -> 2\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef max_stack(boxes: list[list[int]]) -> int:\n```"
+ },
+ "raw_output": " 여기서는 정렬 알고리즘을 이용해 문제를 해결할 수 있습니다. 가로 길이나 세로 길이가 같은 상자는 하나의 상자로 볼 수 있으므로, 가로 길이와 세로 길이로 구성된 2차원 리스트 `boxes`를 먼저 내림차순 정렬합니다. 그리고 이후 가장 큰 상자부터 시작하여 덧셈할 수 있는 상자를 골라 계속 쌓습니다. 쌓을 수 있는 상자의 개수를 반환합니다.\n\n```python\ndef max_stack(boxes: list[list[int]]) -> int:\n    if not boxes:\n        return 0\n\n    boxes.sort(reverse=True)\n\n    stack = []\n    stack_count = 0\n\n    for box in boxes:\n        if not stack or box[0] > stack[-1][0] and box[1] <= stack[-1][1]:\n            stack.append(box)\n            stack_count += 1\n\n    return stack_count\n```\n\n예 1:\n```python\nboxes = [[3, 3], [1, 2], [2, 1], [2, 2]]\nmax_stack(boxes)  # 3\n```\n\n예 2:\n```python\nboxes = [[5, 5], [5, 5]]\nmax_stack(boxes)  # 2\n```",
+ "thinking": null,
+ "code": "def max_stack(boxes: list[list[int]]) -> int:\n    if not boxes:\n        return 0\n\n    boxes.sort(reverse=True)\n\n    stack = []\n    stack_count = 0\n\n    for box in boxes:\n        if not stack or box[0] > stack[-1][0] and box[1] <= stack[-1][1]:\n            stack.append(box)\n            stack_count += 1\n\n    return stack_count\n"
+}

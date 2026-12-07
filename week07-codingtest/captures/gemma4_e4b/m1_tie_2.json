@@ -1,0 +1,119 @@
+{
+ "model": "gemma4:e4b",
+ "task": "m1_tie",
+ "level": "보통",
+ "run": 2,
+ "seed": 2,
+ "llm_sec": 15.1,
+ "test_sec": 0.7,
+ "tokens_in": 247,
+ "tokens_out": 2305,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 1096,
+ "passed": true,
+ "n_pass": 11,
+ "n_total": 11,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "빈 문자열",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "한 글자",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "처음부터 끝까지",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "맨 앞부터 같은 구간",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "B로 시작",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "중간만",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "20만 무작위",
+   "verdict": "pass",
+   "sec": 0.032,
+   "detail": ""
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "R 10만 뒤 B 10만",
+   "verdict": "pass",
+   "sec": 0.04,
+   "detail": ""
+  },
+  {
+   "i": 10,
+   "kind": "big",
+   "note": "R만 20만",
+   "verdict": "pass",
+   "sec": 0.031,
+   "detail": ""
+  }
+ ],
+ "fail": null,
+ "fail_detail": "",
+ "sample_ok": true,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 점수가 같은 가장 긴 구간\n\n두 팀 R과 B의 득점 기록 s가 있습니다. 글자 하나가 그 팀의 1점입니다. 이어진 구간(부분 문자열) 중 R 점수와 B 점수가 같은 가장 긴 구간의 길이를 돌려주세요. 그런 구간이 없으면 0입니다.\n\n제한: 0 <= len(s) <= 200,000, s는 'R'과 'B'로만 되어 있습니다.\n\n예 1: s = \"RRBRB\" -> 4\n예 2: s = \"RRR\" -> 0\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef longest_tie(s: str) -> int:\n```"
+ },
+ "raw_output": "```python\ndef longest_tie(s: str) -> int:\n    \"\"\"\n    점수가 같은 가장 긴 구간의 길이를 반환합니다.\n    R을 +1, B를 -1로 치환하여 누적 합이 0이 되는 가장 긴 구간을 찾습니다.\n    \"\"\"\n    \n    # prefix_sum: 현재까지의 누적 합 (R: +1, B: -1)\n    prefix_sum = 0\n    \n    # max_length: 찾은 가장 긴 구간의 길이\n    max_length = 0\n    \n    # first_occurrence: 특정 누적 합이 처음 나타난 인덱스 (0-based)를 저장\n    # P[0]=0 이므로, 합 0은 시작점인 인덱스 0에서 발생했다고 기록합니다.\n    first_occurrence = {0: 0}\n    \n    N = len(s)\n    \n    # k는 누적 합의 끝점 인덱스 (1부터 N까지, 즉 s[0]부터 s[N-1]까지 포함)를 나타냅니다.\n    for k in range(1, N + 1):\n        char = s[k - 1]\n        \n        # 누적 합 업데이트\n        if char == 'R':\n            prefix_sum += 1\n        else: # char == 'B'\n            prefix_sum -= 1\n            \n        # 만약 현재 prefix_sum이 이전에 나타난 적이 있다면, \n        # 해당 지점(i)부터 현재 지점(k)까지의 구간은 합이 0입니다.\n        if prefix_sum in first_occurrence:\n            i = first_occurrence[prefix_sum]\n            current_length = k - i\n            max_length = max(max_length, current_length)\n        else:\n            # 처음 나타나는 누적 합이라면, 그 위치를 기록합니다.\n            first_occurrence[prefix_sum] = k\n            \n    return max_length\n```",
+ "thinking": "The user has presented a problem that asks for the length of the longest contiguous substring of a string $s$ (composed of 'R' and 'B') where the count of 'R' equals the count of 'B'.\n\nThe constraint on the length of $s$ is up to $200,000$. This suggests that an $O(N^2)$ solution will be too slow, and we need an efficient solution, likely $O(N)$ or $O(N \\log N)$.\n\nLet $N$ be the length of the string $s$.\n\nWe are looking for a subarray $s[i..j]$ such that:\n$\\text{count}(s[i..j], 'R') = \\text{count}(s[i..j], 'B')$.\n\nLet's define a value for each character:\nIf $s[k] = 'R'$, assign a value of $+1$.\nIf $s[k] = 'B'$, assign a value of $-1$.\n\nThe condition $\\text{count}(s[i..j], 'R') = \\text{count}(s[i..j], 'B')$ is equivalent to saying that the sum of these assigned values over the range $[i, j]$ is zero.\n\nLet $P[k]$ be the prefix sum of these values up to index $k-1$.\n$P[k] = \\sum_{m=0}^{k-1} v(s[m])$, where $v(s[m]) = +1$ if $s[m]='R'$, and $-1$ if $s[m]='B'$.\nWe define $P[0] = 0$.\n\nThe sum of the values in the range $[i, j]$ is $P[j+1] - P[i]$.\nWe want $P[j+1] - P[i] = 0$, or $P[j+1] = P[i]$.\n\nWe are looking for the longest segment $j - i + 1$ such that $P[j+1] = P[i]$.\nLet $k_1 = i$ and $k_2 = j+1$. We are looking for the largest difference $k_2 - k_1$ such that $P[k_2] = P[k_1]$ and $k_2 > k_1$.\n\nThis is a standard problem that can be solved efficiently using a hash map (or dictionary in Python) to store the first time each prefix sum occurs.\n\nWe iterate through the prefix sums $P[k]$ for $k = 0, 1, \\dots, N$.\nWe maintain a dictionary `first_occurrence` where keys are the prefix sum values, and values are the indices $k$ where that sum was first achieved.\n\n1. Initialize `max_length = 0`.\n2. Initialize `prefix_sum = 0`.\n3. Initialize `first_occurrence = {0: 0}` (Since $P[0]=0$ at index 0).\n\n4. Iterate $k$ from 1 to $N$:\n    a. Update `prefix_sum` based on $s[k-1]$.\n       If $s[k-1] == 'R'$, `prefix_sum += 1$.\n       If $s[k-1] == 'B'$, `prefix_sum -= 1$.\n    b. Check if `prefix_sum` has been seen before.\n       If `prefix_sum` is in `first_occurrence`:\n          Let $i = \\text{first\\_occurrence}[\\text{prefix\\_sum}]$.\n          The current length is $k - i$.\n          Update `max_length = max(max_length, k - i)$.\n    c. If `prefix_sum` is not in `first_occurrence`:\n       Store the current index: $\\text{first\\_occurrence}[\\text{prefix\\_sum}] = k$.\n\nLet's trace Example 1: $s = \"RRBRB\"$. $N=5$.\nValues: $R=+1, B=-1$.\nPrefix sums $P[k]$ at indices $k=0$ to $5$.\n\nInitialization: `max_length = 0`, `prefix_sum = 0`, `first_occurrence = {0: 0}`.\n\n$k=1$: $s[0] = 'R'$. `prefix_sum = 1$.\n$1$ not in `first_occurrence`. Store: `first_occurrence = {0: 0, 1: 1}`.\n\n$k=2$: $s[1] = 'R'$. `prefix_sum = 2$.\n$2$ not in `first_occurrence`. Store: `first_occurrence = {0: 0, 1: 1, 2: 2}`.\n\n$k=3$: $s[2] = 'B'$. `prefix_sum = 1$.\n$1$ IS in `first_occurrence`. $i = 1$.\nLength $= 3 - 1 = 2$. $\\text{max\\_length} = 2$.\n(The subarray $s[1..2] = \"RB\"$. R=1, B=1. Length 2.)\n\n$k=4$: $s[3] = 'R'$. `prefix_sum = 2$.\n$2$ IS in `first_occurrence`. $i = 2$.\nLength $= 4 - 2 = 2$. $\\text{max\\_length} = 2$.\n(The subarray $s[2..3] = \"BR\"$. R=1, B=1. Length 2.)\n\n$k=5$: $s[4] = 'B'$. `prefix_sum = 1$.\n$1$ IS in `first_occurrence`. $i = 1$.\nLength $= 5 - 1 = 4$. $\\text{max\\_length} = 4$.\n(The subarray $s[1..4] = \"RBRB\"$. R=2, B=2. Length 4.)\n\nFinal result: 4. This matches Example 1.\n\nLet's trace Example 2: $s = \"RRR\"$. $N=3$.\nInitialization: `max_length = 0`, `prefix_sum = 0`, `first_occurrence = {0: 0}`.\n\n$k=1$: $s[0] = 'R'$. `prefix_sum = 1$.\nStore: `first_occurrence = {0: 0, 1: 1}`.\n\n$k=2$: $s[1] = 'R'$. `prefix_sum = 2$.\nStore: `first_occurrence = {0: 0, 1: 1, 2: 2}`.\n\n$k=3$: $s[2] = 'R'$. `prefix_sum = 3$.\nStore: `first_occurrence = {0: 0, 1: 1, 2: 2, 3: 3}`.\n\nFinal result: 0. This matches Example 2.\n\nEdge case: $s = \"\"$. $N=0$.\nThe loop does not run. `max_length = 0`. Correct.\n\nEdge case: $s = \"RBRB\"$. $N=4$.\nInit: $P=0$, $MO=\\{0: 0\\}$. MaxL=0.\n$k=1$ ('R'): $P=1$. $MO=\\{0: 0, 1: 1\\}$.\n$k=2$ ('B'): $P=0$. Found 0 at index 0. Length $2-0=2$. MaxL=2.\n$k=3$ ('R'): $P=1$. Found 1 at index 1. Length $3-1=2$. MaxL=2.\n$k=4$ ('B'): $P=0$. Found 0 at index 0. Length $4-0=4$. MaxL=4.\nResult: 4. Correct.\n\nThe time complexity is $O(N)$ because we iterate through the string once, and dictionary operations (lookup, insertion) take $O(1)$ on average. Given $N \\le 200,000$, this is efficient enough.\n\nImplementation details: Using Python's `dict` for `first_occurrence`.\n\nLet's structure the code inside the required function signature.",
+ "code": "def longest_tie(s: str) -> int:\n    \"\"\"\n    점수가 같은 가장 긴 구간의 길이를 반환합니다.\n    R을 +1, B를 -1로 치환하여 누적 합이 0이 되는 가장 긴 구간을 찾습니다.\n    \"\"\"\n    \n    # prefix_sum: 현재까지의 누적 합 (R: +1, B: -1)\n    prefix_sum = 0\n    \n    # max_length: 찾은 가장 긴 구간의 길이\n    max_length = 0\n    \n    # first_occurrence: 특정 누적 합이 처음 나타난 인덱스 (0-based)를 저장\n    # P[0]=0 이므로, 합 0은 시작점인 인덱스 0에서 발생했다고 기록합니다.\n    first_occurrence = {0: 0}\n    \n    N = len(s)\n    \n    # k는 누적 합의 끝점 인덱스 (1부터 N까지, 즉 s[0]부터 s[N-1]까지 포함)를 나타냅니다.\n    for k in range(1, N + 1):\n        char = s[k - 1]\n        \n        # 누적 합 업데이트\n        if char == 'R':\n            prefix_sum += 1\n        else: # char == 'B'\n            prefix_sum -= 1\n            \n        # 만약 현재 prefix_sum이 이전에 나타난 적이 있다면, \n        # 해당 지점(i)부터 현재 지점(k)까지의 구간은 합이 0입니다.\n        if prefix_sum in first_occurrence:\n            i = first_occurrence[prefix_sum]\n            current_length = k - i\n            max_length = max(max_length, current_length)\n        else:\n            # 처음 나타나는 누적 합이라면, 그 위치를 기록합니다.\n            first_occurrence[prefix_sum] = k\n            \n    return max_length\n"
+}

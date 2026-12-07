@@ -1,0 +1,119 @@
+{
+ "model": "qwen2.5:7b",
+ "task": "m1_tie",
+ "level": "보통",
+ "run": 3,
+ "seed": 3,
+ "llm_sec": 3.6,
+ "test_sec": 0.7,
+ "tokens_in": 279,
+ "tokens_out": 111,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 406,
+ "passed": true,
+ "n_pass": 11,
+ "n_total": 11,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "빈 문자열",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "한 글자",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "처음부터 끝까지",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "맨 앞부터 같은 구간",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "B로 시작",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "중간만",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "20만 무작위",
+   "verdict": "pass",
+   "sec": 0.027,
+   "detail": ""
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "R 10만 뒤 B 10만",
+   "verdict": "pass",
+   "sec": 0.035,
+   "detail": ""
+  },
+  {
+   "i": 10,
+   "kind": "big",
+   "note": "R만 20만",
+   "verdict": "pass",
+   "sec": 0.027,
+   "detail": ""
+  }
+ ],
+ "fail": null,
+ "fail_detail": "",
+ "sample_ok": true,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 점수가 같은 가장 긴 구간\n\n두 팀 R과 B의 득점 기록 s가 있습니다. 글자 하나가 그 팀의 1점입니다. 이어진 구간(부분 문자열) 중 R 점수와 B 점수가 같은 가장 긴 구간의 길이를 돌려주세요. 그런 구간이 없으면 0입니다.\n\n제한: 0 <= len(s) <= 200,000, s는 'R'과 'B'로만 되어 있습니다.\n\n예 1: s = \"RRBRB\" -> 4\n예 2: s = \"RRR\" -> 0\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef longest_tie(s: str) -> int:\n```"
+ },
+ "raw_output": "```python\ndef longest_tie(s: str) -> int:\n    max_length = 0\n    scores = {0: -1}\n    score_diff = 0\n    \n    for i, char in enumerate(s):\n        if char == 'R':\n            score_diff += 1\n        else:\n            score_diff -= 1\n        \n        if score_diff in scores:\n            max_length = max(max_length, i - scores[score_diff])\n        else:\n            scores[score_diff] = i\n    \n    return max_length\n```",
+ "thinking": null,
+ "code": "def longest_tie(s: str) -> int:\n    max_length = 0\n    scores = {0: -1}\n    score_diff = 0\n    \n    for i, char in enumerate(s):\n        if char == 'R':\n            score_diff += 1\n        else:\n            score_diff -= 1\n        \n        if score_diff in scores:\n            max_length = max(max_length, i - scores[score_diff])\n        else:\n            scores[score_diff] = i\n    \n    return max_length\n"
+}

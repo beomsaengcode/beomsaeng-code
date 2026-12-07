@@ -1,0 +1,119 @@
+{
+ "model": "mistral:7b",
+ "task": "m1_tie",
+ "level": "보통",
+ "run": 3,
+ "seed": 3,
+ "llm_sec": 7.2,
+ "test_sec": 0.7,
+ "tokens_in": 385,
+ "tokens_out": 384,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 325,
+ "passed": false,
+ "n_pass": 1,
+ "n_total": 11,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 4, 낸 답 2"
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 0, 낸 답 3"
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "빈 문자열",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "한 글자",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 0, 낸 답 1"
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "처음부터 끝까지",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 4, 낸 답 2"
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "맨 앞부터 같은 구간",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 2, 낸 답 4"
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "B로 시작",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 8, 낸 답 3"
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "중간만",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 6, 낸 답 4"
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "20만 무작위",
+   "verdict": "wrong_answer",
+   "sec": 0.046,
+   "detail": "정답 0, 낸 답 200000"
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "R 10만 뒤 B 10만",
+   "verdict": "wrong_answer",
+   "sec": 0.046,
+   "detail": "정답 200000, 낸 답 100000"
+  },
+  {
+   "i": 10,
+   "kind": "big",
+   "note": "R만 20만",
+   "verdict": "wrong_answer",
+   "sec": 0.045,
+   "detail": "정답 0, 낸 답 200000"
+  }
+ ],
+ "fail": "wrong_answer",
+ "fail_detail": "예 1: 정답 4, 낸 답 2",
+ "sample_ok": false,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 점수가 같은 가장 긴 구간\n\n두 팀 R과 B의 득점 기록 s가 있습니다. 글자 하나가 그 팀의 1점입니다. 이어진 구간(부분 문자열) 중 R 점수와 B 점수가 같은 가장 긴 구간의 길이를 돌려주세요. 그런 구간이 없으면 0입니다.\n\n제한: 0 <= len(s) <= 200,000, s는 'R'과 'B'로만 되어 있습니다.\n\n예 1: s = \"RRBRB\" -> 4\n예 2: s = \"RRR\" -> 0\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef longest_tie(s: str) -> int:\n```"
+ },
+ "raw_output": " 해당 문제는 두 팀의 득점 기록 `s` 에서 같은 점수를 가지는 가장 긴 구간의 길이를 구하는 문제입니다. 이를 위해 다음과 같이 풀 수 있습니다.\n\n```python\ndef longest_tie(s: str) -> int:\n    r_count, b_count, result = 0, 0, 0\n\n    for c in s:\n        if c == 'R':\n            r_count += 1\n            b_count = max(b_count - 1, 0)\n        else:\n            b_count += 1\n            r_count = max(r_count - 1, 0)\n\n        result = max(result, r_count + b_count)\n\n    return result\n```\n\n위 함수는 문자열 `s` 를 순회하며, `R` 팀과 `B` 팀의 점수를 갱신하고, 같은 점수를 가지는 가장 긴 구간의 길이인 `result` 를 갱신하는 방식으로 작성되었습니다.\n\n이 함수는 시간 복잡도가 O(n)이며, 테스트 하나에 2초를 사용할 수 있음을 만족합니다.",
+ "thinking": null,
+ "code": "def longest_tie(s: str) -> int:\n    r_count, b_count, result = 0, 0, 0\n\n    for c in s:\n        if c == 'R':\n            r_count += 1\n            b_count = max(b_count - 1, 0)\n        else:\n            b_count += 1\n            r_count = max(r_count - 1, 0)\n\n        result = max(result, r_count + b_count)\n\n    return result\n"
+}

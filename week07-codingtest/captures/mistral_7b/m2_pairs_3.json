@@ -1,0 +1,111 @@
+{
+ "model": "mistral:7b",
+ "task": "m2_pairs",
+ "level": "보통",
+ "run": 3,
+ "seed": 3,
+ "llm_sec": 5.7,
+ "test_sec": 10.4,
+ "tokens_in": 395,
+ "tokens_out": 267,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 268,
+ "passed": false,
+ "n_pass": 8,
+ "n_total": 10,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "빈 배열",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "물건 하나",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "같은 가격 넷",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "합이 딱 예산",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "아주 큰 가격",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "아무것도 못 삼",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "20만 무작위",
+   "verdict": "time_limit",
+   "sec": null,
+   "detail": "5초 넘어 강제 종료"
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "20만 개 모두 1원",
+   "verdict": "time_limit",
+   "sec": null,
+   "detail": "5초 넘어 강제 종료"
+  }
+ ],
+ "fail": "time_limit",
+ "fail_detail": "20만 무작위: 5초 넘어 강제 종료",
+ "sample_ok": true,
+ "big_tle_only": true,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 예산 안에서 두 개 사기\n\nprices[i]는 i번 물건의 가격입니다. 서로 다른 물건 두 개(i < j)를 골라 가격 합이 budget 이하가 되는 쌍이 몇 개인지 돌려주세요.\n\n제한: 0 <= len(prices) <= 200,000, 1 <= prices[i] <= 1,000,000,000, 1 <= budget <= 2,000,000,000\n\n예 1: prices = [3, 1, 4, 2], budget = 5 -> 4\n예 2: prices = [10, 20], budget = 5 -> 0\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef count_affordable_pairs(prices: list[int], budget: int) -> int:\n```"
+ },
+ "raw_output": " 입력된 함수 모양에 맞춰 코드를 작성하여 주어진 조건에 맞게 문제를 해결하였습니다.\n\n```python\ndef count_affordable_pairs(prices: list[int], budget: int) -> int:\n    count = 0\n    prices.sort()\n\n    for i in range(len(prices)):\n        for j in range(i+1, len(prices)):\n            if prices[i] + prices[j] <= budget:\n                count += 1\n\n    return count\n```\n\n이 함수는 입력된 prices 리스트를 오름차순으로 정렬하여, 각 물건에 대해 다음 물건부터 비교합니다. 두 가격의 합이 budget 이하인 쌍을 찾으면 카운트를 증가시킵니다. 최종적으로 카운트 값을 반환합니다.",
+ "thinking": null,
+ "code": "def count_affordable_pairs(prices: list[int], budget: int) -> int:\n    count = 0\n    prices.sort()\n\n    for i in range(len(prices)):\n        for j in range(i+1, len(prices)):\n            if prices[i] + prices[j] <= budget:\n                count += 1\n\n    return count\n"
+}

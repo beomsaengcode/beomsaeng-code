@@ -1,0 +1,111 @@
+{
+ "model": "qwen2.5:7b",
+ "task": "m4_stairs",
+ "level": "보통",
+ "run": 1,
+ "seed": 1,
+ "llm_sec": 3.9,
+ "test_sec": 5.6,
+ "tokens_in": 327,
+ "tokens_out": 114,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 251,
+ "passed": false,
+ "n_pass": 8,
+ "n_total": 10,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "n = 0",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "n = 1",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 1, 낸 답 2"
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "도착 칸이 부서짐",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "세 칸 연속 부서짐",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "같은 값 중복",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "나머지가 필요한 크기",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "n = 50만",
+   "verdict": "pass",
+   "sec": 0.087,
+   "detail": ""
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "n = 50만, 부서진 칸 10만",
+   "verdict": "time_limit",
+   "sec": null,
+   "detail": "5초 넘어 강제 종료"
+  }
+ ],
+ "fail": "wrong_answer",
+ "fail_detail": "n = 1: 정답 1, 낸 답 2",
+ "sample_ok": true,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 부서진 계단 오르기\n\n0번 칸에서 n번 칸까지 계단을 오릅니다. 한 번에 1칸, 2칸, 3칸 중 하나만큼 오를 수 있습니다. broken에 있는 칸은 부서져서 밟을 수 없습니다. n번 칸에 도착하는 방법의 수를 1,000,000,007로 나눈 나머지를 돌려주세요.\n\n제한: 0 <= n <= 500,000, 0 <= len(broken) <= 500,000, broken의 값은 1 이상 n 이하이고 같은 값이 여러 번 나올 수 있습니다.\n\n예 1: n = 4, broken = [] -> 7\n예 2: n = 4, broken = [2] -> 3\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef count_stair_ways(n: int, broken: list[int]) -> int:\n```"
+ },
+ "raw_output": "```python\ndef count_stair_ways(n: int, broken: list[int]) -> int:\n    MOD = 1000000007\n    dp = [0] * (n + 1)\n    dp[0] = 1\n    for i in range(1, n + 1):\n        if i not in broken:\n            dp[i] = (dp[i - 1] + dp[i - 2] + dp[i - 3]) % MOD\n    return dp[n]\n```",
+ "thinking": null,
+ "code": "def count_stair_ways(n: int, broken: list[int]) -> int:\n    MOD = 1000000007\n    dp = [0] * (n + 1)\n    dp[0] = 1\n    for i in range(1, n + 1):\n        if i not in broken:\n            dp[i] = (dp[i - 1] + dp[i - 2] + dp[i - 3]) % MOD\n    return dp[n]\n"
+}

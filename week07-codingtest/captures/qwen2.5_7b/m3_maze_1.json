@@ -1,0 +1,111 @@
+{
+ "model": "qwen2.5:7b",
+ "task": "m3_maze",
+ "level": "보통",
+ "run": 1,
+ "seed": 1,
+ "llm_sec": 5.4,
+ "test_sec": 0.5,
+ "tokens_in": 307,
+ "tokens_out": 242,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 769,
+ "passed": false,
+ "n_pass": 0,
+ "n_total": 10,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "runtime_error",
+   "sec": null,
+   "detail": "NameError: name 'deque' is not defined (줄 8)"
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "runtime_error",
+   "sec": null,
+   "detail": "NameError: name 'deque' is not defined (줄 8)"
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "출구 없음",
+   "verdict": "runtime_error",
+   "sec": null,
+   "detail": "NameError: name 'deque' is not defined (줄 8)"
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "바로 옆 출구",
+   "verdict": "runtime_error",
+   "sec": null,
+   "detail": "NameError: name 'deque' is not defined (줄 8)"
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "S만 있는 1칸",
+   "verdict": "runtime_error",
+   "sec": null,
+   "detail": "NameError: name 'deque' is not defined (줄 8)"
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "둘러싸인 시작",
+   "verdict": "runtime_error",
+   "sec": null,
+   "detail": "NameError: name 'deque' is not defined (줄 8)"
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "가까운 출구가 먼저 안 보임",
+   "verdict": "runtime_error",
+   "sec": null,
+   "detail": "NameError: name 'deque' is not defined (줄 8)"
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "돌아가야 하는 길",
+   "verdict": "runtime_error",
+   "sec": null,
+   "detail": "NameError: name 'deque' is not defined (줄 8)"
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "500x500 무작위 벽",
+   "verdict": "runtime_error",
+   "sec": null,
+   "detail": "NameError: name 'deque' is not defined (줄 8)"
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "500x500 구불구불 외길",
+   "verdict": "runtime_error",
+   "sec": null,
+   "detail": "NameError: name 'deque' is not defined (줄 8)"
+  }
+ ],
+ "fail": "runtime_error",
+ "fail_detail": "예 1: NameError: name 'deque' is not defined (줄 8)",
+ "sample_ok": false,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 가장 가까운 출구\n\n미로 grid가 문자열 목록으로 주어집니다. 'S'는 시작 칸(정확히 1개), 'E'는 출구(0개 이상), '#'은 벽, '.'은 길입니다. 상하좌우로 한 칸 움직이면 1걸음입니다. S에서 가장 가까운 출구까지 걸음 수를 돌려주세요. 어느 출구에도 갈 수 없으면 -1입니다.\n\n제한: 1 <= 줄 수, 줄 길이 <= 500, 모든 줄의 길이는 같습니다.\n\n예 1: grid = [\"S.#\", \"..E\", \"#..\"] -> 3\n예 2: grid = [\"S#E\"] -> -1\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef nearest_exit(grid: list[str]) -> int:\n```"
+ },
+ "raw_output": "```python\ndef nearest_exit(grid: list[str]) -> int:\n    rows, cols = len(grid), len(grid[0])\n    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n    \n    def is_valid(x, y):\n        return 0 <= x < rows and 0 <= y < cols and grid[x][y] != '#'\n    \n    queue = deque([(r := grid.index('S'), c := grid[r].index('S'), 0)])\n    visited = set((r, c))\n    \n    while queue:\n        x, y, steps = queue.popleft()\n        if (x, y) not in visited:\n            visited.add((x, y))\n            for dx, dy in directions:\n                nx, ny = x + dx, y + dy\n                if is_valid(nx, ny) and grid[nx][ny] != 'E':\n                    queue.append((nx, ny, steps + 1))\n                elif is_valid(nx, ny) and grid[nx][ny] == 'E':\n                    return steps + 1\n    return -1\n```",
+ "thinking": null,
+ "code": "def nearest_exit(grid: list[str]) -> int:\n    rows, cols = len(grid), len(grid[0])\n    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n    \n    def is_valid(x, y):\n        return 0 <= x < rows and 0 <= y < cols and grid[x][y] != '#'\n    \n    queue = deque([(r := grid.index('S'), c := grid[r].index('S'), 0)])\n    visited = set((r, c))\n    \n    while queue:\n        x, y, steps = queue.popleft()\n        if (x, y) not in visited:\n            visited.add((x, y))\n            for dx, dy in directions:\n                nx, ny = x + dx, y + dy\n                if is_valid(nx, ny) and grid[nx][ny] != 'E':\n                    queue.append((nx, ny, steps + 1))\n                elif is_valid(nx, ny) and grid[nx][ny] == 'E':\n                    return steps + 1\n    return -1\n"
+}

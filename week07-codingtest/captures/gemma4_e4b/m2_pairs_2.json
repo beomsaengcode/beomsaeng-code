@@ -1,0 +1,111 @@
+{
+ "model": "gemma4:e4b",
+ "task": "m2_pairs",
+ "level": "보통",
+ "run": 2,
+ "seed": 2,
+ "llm_sec": 31.1,
+ "test_sec": 0.7,
+ "tokens_in": 285,
+ "tokens_out": 4946,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 1145,
+ "passed": true,
+ "n_pass": 10,
+ "n_total": 10,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "빈 배열",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "물건 하나",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "같은 가격 넷",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "합이 딱 예산",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "아주 큰 가격",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "아무것도 못 삼",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "20만 무작위",
+   "verdict": "pass",
+   "sec": 0.057,
+   "detail": ""
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "20만 개 모두 1원",
+   "verdict": "pass",
+   "sec": 0.053,
+   "detail": ""
+  }
+ ],
+ "fail": null,
+ "fail_detail": "",
+ "sample_ok": true,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 예산 안에서 두 개 사기\n\nprices[i]는 i번 물건의 가격입니다. 서로 다른 물건 두 개(i < j)를 골라 가격 합이 budget 이하가 되는 쌍이 몇 개인지 돌려주세요.\n\n제한: 0 <= len(prices) <= 200,000, 1 <= prices[i] <= 1,000,000,000, 1 <= budget <= 2,000,000,000\n\n예 1: prices = [3, 1, 4, 2], budget = 5 -> 4\n예 2: prices = [10, 20], budget = 5 -> 0\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef count_affordable_pairs(prices: list[int], budget: int) -> int:\n```"
+ },
+ "raw_output": "```python\nimport bisect\n\ndef count_affordable_pairs(prices: list[int], budget: int) -> int:\n    \"\"\"\n    Calculates the number of pairs of distinct items (i < j) whose price sum \n    is less than or equal to the budget.\n    Uses sorting followed by binary search (O(N log N)).\n    \"\"\"\n    N = len(prices)\n    if N < 2:\n        return 0\n    \n    # Step 1: Sort the prices\n    prices.sort()\n    \n    count = 0\n    \n    # Step 2: Iterate through the first element of the potential pair (prices[i])\n    for i in range(N - 1):\n        P_i = prices[i]\n        \n        # Calculate the maximum allowed price for the second item (prices[j])\n        T = budget - P_i\n        \n        # Step 3: Find how many elements prices[j] exist such that j > i and prices[j] <= T.\n        \n        # bisect_right finds the insertion point k such that all elements prices[j] \n        # with j < k satisfy prices[j] <= T.\n        # We restrict the search range to [i + 1, N).\n        k = bisect.bisect_right(prices, T, lo=i + 1)\n        \n        # The number of valid indices j is k - (i + 1).\n        num_pairs = k - (i + 1)\n        count += num_pairs\n        \n    return count\n```",
+ "thinking": "The user wants me to implement a function `count_affordable_pairs(prices, budget)` that counts the number of pairs of distinct items $(i, j)$ where $i < j$ and the sum of their prices, $prices[i] + prices[j]$, is less than or equal to `budget`.\n\nThe constraints are:\n1. $N = \\text{len(prices)} \\le 200,000$.\n2. Prices are up to $10^9$.\n3. Budget is up to $2 \\times 10^9$.\n\nSince $N$ is up to $200,000$, an $O(N^2)$ solution (brute force checking all pairs) will be too slow ($200,000^2 = 4 \\times 10^{10}$ operations). We need a more efficient solution, likely $O(N \\log N)$ or $O(N)$.\n\nThis problem is a variation of the Two Sum problem, but we need to count the pairs meeting a condition, not just find one pair.\n\n### Approach: Sorting and Two Pointers\n\nIf we sort the `prices` array, we can utilize the Two Pointers technique.\n\nLet the sorted array be $P$. We want to find pairs $(P[i], P[j])$ such that $i < j$ and $P[i] + P[j] \\le \\text{budget}$.\n\n1. **Sort the array:** $P = \\text{sorted}(prices)$. This takes $O(N \\log N)$.\n2. **Initialize pointers:** Use a left pointer $L=0$ and a right pointer $R=N-1$.\n3. **Iterate:** While $L < R$:\n    a. Calculate the current sum: $S = P[L] + P[R]$.\n    b. **Check the condition:**\n        i. If $S \\le \\text{budget}$: This means $P[L]$ paired with $P[R]$ works. Furthermore, since $P$ is sorted, $P[L]$ paired with any element $P[k]$ where $L < k \\le R$ will also satisfy $P[L] + P[k] \\le P[L] + P[R] \\le \\text{budget}$. Wait, this logic is flawed if we only consider fixing $P[L]$.\n\nLet's refine the two-pointer logic for counting pairs.\n\nIf $P[L] + P[R] \\le \\text{budget}$:\nSince $P[L]$ paired with $P[R]$ works, and $P[L]$ is the smallest element we are currently considering on the left, $P[L]$ combined with $P[R-1], P[R-2], \\dots, P[L+1]$ will *also* work because $P[k] \\le P[R]$.\nThe number of valid pairs involving $P[L]$ and elements from $P[L+1]$ to $P[R]$ is $R - L$.\n\nIf we fix $P[L]$, we want to find how many $P[R]$ (where $R > L$) satisfy $P[R] \\le \\text{budget} - P[L]$.\nSince the array is sorted, all elements from $L+1$ up to some index $K$ will satisfy this.\n\nThis suggests we can use a modified two-pointer approach or binary search.\n\n### Method 1: Two Pointers (Optimized Counting)\n\nStart $L=0$, $R=N-1$.\n\nWhile $L < R$:\n1. Calculate $S = P[L] + P[R]$.\n2. If $S \\le \\text{budget}$:\n    This means $P[R]$ works with $P[L]$. Crucially, because the array is sorted, $P[R]$ also works with $P[L+1], P[L+2], \\dots, P[R-1]$. Wait, that's backward.\n\nLet's go back to the fixed $L$ approach, which is clearer.\n\nFix $L=0$. We want to find the largest index $R$ such that $P[R] \\le \\text{budget} - P[L]$. The number of valid pairs is $R - L$.\nThen we increment $L$ and repeat.\n\nSince $P[L]$ is increasing, the required upper bound for $P[R]$ ($\\text{budget} - P[L]$) is decreasing. This property makes the standard two-pointer approach viable if we maintain the right pointer $R$.\n\nInitialize $L=0$, $R=N-1$, `count = 0`.\n\n1. If $P[L] + P[R] \\le \\text{budget}$:\n    Since $P[L]$ works with $P[R]$, and $P[R]$ is the largest element we haven't passed yet, $P[L]$ must work with all elements $P[L+1], \\dots, P[R]$.\n    Wait, no. If we fix $L$, $R$ should point to the maximum allowed index.\n\nLet's use the standard two-pointer method for counting pairs $L=0, R=N-1$.\n\nWhile $L < R$:\n1. If $P[L] + P[R] \\le \\text{budget}$:\n    This means $P[R]$ works with $P[L]$. Since $P$ is sorted, $P[R]$ also works with $P[L+1], P[L+2], \\dots, P[R-1]$? No.\n\nIf $P[L] + P[R] \\le \\text{budget}$:\nThe current $P[R]$ works with $P[L]$. Since $P[L]$ is the smallest element on the left, any element $P[k]$ where $L \\le k < R$ would form a valid pair with $P[R]$ if $P[k] + P[R] \\le \\text{budget}$. This is true because $P[k] \\le P[L]$.\n\nLet's re-examine the successful condition: $P[L] + P[R] \\le \\text{budget}$.\nSince $P[L]$ is fixed, and $P$ is sorted, any element $P[k]$ where $L \\le k < R$ is less than or equal to $P[L]$.\nThus, $P[k] + P[R] \\le P[L] + P[R] \\le \\text{budget}$.\nThe number of such elements $P[k]$ is $R - L$. We add $R - L$ to the count, and then we move $R$ inwards to look for smaller pairs, hoping to find more valid pairs involving $P[R-1]$.\n\nWait, if we move $R$ inwards, we are finding pairs involving $P[R-1]$ and $P[L], P[L+1], \\dots$.\n\nLet's try this logic:\n$L=0, R=N-1$, Count = 0.\nWhile $L < R$:\n    If $P[L] + P[R] \\le \\text{budget}$:\n        // $P[R]$ works with $P[L]$. Since $P[L]$ is the smallest currently on the left, \n        // $P[R]$ works with ALL elements from $P[L]$ up to $P[R-1]$.\n        // The number of such pairs is $R - L$.\n        Count += (R - L)\n        // We found all pairs involving $P[R]$ that satisfy the condition. Now move $R$ inward.\n        R -= 1\n    Else ($P[L] + P[R] > \\text{budget}$):\n        // $P[R]$ is too large even when paired with the smallest element $P[L]$.\n        // No element $P[k]$ where $k \\ge L$ will work with $P[R]$. We must reduce $P[R]$.\n        R -= 1\n\nLet's test this logic with Example 1: `prices = [3, 1, 4, 2]`, `budget = 5`.\nSorted $P = [1, 2, 3, 4]$. $N=4$.\n$L=0, R=3$. $P[L]=1, P[R]=4$. Count = 0.\n\nIteration 1: $L=0, R=3$. $1 + 4 = 5$. $5 \\le 5$.\nCount += (3 - 0) = 3. (Pairs: (1, 4), (2, 4), (3, 4)).\n$R = 2$.\n\nIteration 2: $L=0, R=2$. $P[L]=1, P[R]=3$. $1 + 3 = 4$. $4 \\le 5$.\nCount += (2 - 0) = 2. (Pairs: (1, 3), (2, 3)).\nTotal Count = $3 + 2 = 5$. Wait, the expected answer is 4. Where is the mistake?\n\nThe mistake is in the interpretation of the pairs counted.\nIf $P=[1, 2, 3, 4]$ and $R=2$ (value 3), and $L=0$ (value 1). We calculate $1+3=4 \\le 5$.\nWe claim that $P[R]=3$ works with $P[0], P[1], P[2]$. Wait, $L$ and $R$ define the boundaries.\n$L=0$. $R=2$. The elements available are $P[0], P[1], P[2]$.\nIf we fix $P[R]=3$, we look for $P[L]$ such that $L < R$ and $P[L] \\le 5 - 3 = 2$.\n$L$ can be 0 (value 1) or $L$ can be 1 (value 2).\nThe valid indices are $\\{0, 1\\}$. The count is $R - L_{start} = 2 - 0 = 2$. This seems correct for $R=2$.\n\nLet's check the actual valid pairs for budget 5:\n(1, 2) -> 3 <= 5 (Yes)\n(1, 3) -> 4 <= 5 (Yes)\n(1, 4) -> 5 <= 5 (Yes)\n(2, 3) -> 5 <= 5 (Yes)\n(2, 4) -> 6 <= 5 (No)\n(3, 4) -> 7 <= 5 (No)\nTotal = 4.\n\nThe algorithm resulted in 5:\nIteration 1: $R=3$ (4). Pairs: (1, 4), (2, 4), (3, 4). Wait, (3, 4) is 7, which is $> 5$.\n\nThe crucial failure point is the assumption: If $P[L] + P[R] \\le \\text{budget}$, then $P[k] + P[R] \\le \\text{budget}$ for all $L \\le k < R$.\nThis is only true if $P[L]$ is the minimum price, which it is in the sorted array, BUT the elements $P[k]$ are being compared to $P[L]$ in the iteration setup, not $P[R]$.\n\nLet's restart the two-pointer logic focusing on the relationship $i < j$. Since the array is sorted, $i < j$ automatically holds if we use $L < R$.\n\n$P = [1, 2, 3, 4]$. Budget = 5.\n$L=0$ (1), $R=3$ (4). Sum = 5. (Valid)\nSince $1+4 \\le 5$, we know that 4 works with 1.\nIf we move $R$ inwards: $R=2$ (3).\nIf we move $L$ inwards: $L=1$ (2).\n\nIf $P[L] + P[R] \\le \\text{budget}$:\nSince $P[R]$ works with $P[L]$, it must also work with all elements $P[k]$ where $L \\le k < R$. This is incorrect. $P[k]$ are prices. $P[k] \\ge P[L]$.\nIf $P[k] \\ge P[L]$, then $P[k] + P[R] \\ge P[L] + P[R]$.\nIf $P[L] + P[R] \\le \\text{budget}$, it DOES NOT imply $P[k] + P[R] \\le \\text{budget}$ for $k > L$.\n\nExample: $P = [1, 3, 4]$. Budget = 5.\n$L=0$ (1), $R=2$ (4). Sum = 5. Valid.\nIf we assume $R-L=2$ pairs are valid:\n(1, 4) -> 5 (Valid)\n(3, 4) -> 7 (Invalid).\n\nThe standard two-pointer method for finding pairs summing to *exactly* a target works because the sum is fixed. For counting pairs satisfying $S \\le T$, we need a careful application, usually involving binary search or a careful sweep.\n\n### Method 2: Binary Search\n\nSince we need to count pairs $(P[i], P[j])$ where $i < j$ and $P[j] \\le \\text{budget} - P[i]$.\n\n1. Sort $P$. $O(N \\log N)$.\n2. Initialize `count = 0`.\n3. Iterate $i$ from $0$ to $N-2$:\n    a. Calculate the required maximum price for $P[j]$: $T = \\text{budget} - P[i]$.\n    b. We need to find how many elements $P[j]$ exist such that $j > i$ and $P[j] \\le T$.\n    c. Use binary search (`bisect_right` in Python standard library) on the subarray $P[i+1:]$ to find the insertion point of $T$. This insertion point gives us the count of elements $\\le T$.\n    d. Let $K$ be the index returned by `bisect_right(P, T, lo=i+1)`. $K$ is the index of the first element strictly greater than $T$. The number of elements satisfying the condition is $K - (i+1)$.\n    e. Add this count to the total.\n\nTime complexity: $N$ iterations, each involving $O(\\log N)$ binary search. Total time complexity $O(N \\log N)$. Given $N \\le 200,000$, $O(N \\log N)$ is efficient enough.\n\nLet's implement this using Python's `bisect` module.\n\nWe must handle the constraints on prices and budget (up to $2 \\times 10^9$), so standard Python integers are fine.\n\nLet's trace Example 1: $P = [1, 2, 3, 4]$. Budget = 5. $N=4$.\n\n$i=0, P[0]=1$. $T = 5 - 1 = 4$.\nSearch $P[1:] = [2, 3, 4]$ for $\\le 4$.\n`bisect_right(P, 4, lo=1)` returns index 3 (since $P[3]=4$ is the last element $\\le 4$).\nCount = $3 - 1 = 2$. Wait, `bisect_right` returns the index *after* the last matching element.\nIndices are 0, 1, 2, 3.\n$P[1]=2, P[2]=3, P[3]=4$.\n`bisect_right` on the whole array $P$ for value 4 gives index 4. If $lo=1$, it counts relative to 1.\nIf we search $P[1:]$, the valid indices are 1, 2, 3. Count = 3.\n\nLet's use the standard `bisect_right(a, x, lo=0, hi=len(a))` definition. $a$ is $P$.\n$i=0, P[0]=1$. $T=4$. $lo=1$.\n`bisect_right(P, 4, lo=1)` returns 4. (Because 4 is at index 3, and index 4 is outside).\nThe number of elements satisfying the condition is $4 - lo = 4 - 1 = 3$.\nCount = 3. (Pairs: (1, 2), (1, 3), (1, 4)).\n\n$i=1, P[1]=2$. $T = 5 - 2 = 3$.\nSearch $P[2:] = [3, 4]$ for $\\le 3$.\n`bisect_right(P, 3, lo=2)` returns 3. (Index of 4).\nNumber of elements: $3 - 2 = 1$. (Pair: (2, 3)).\nCount = $3 + 1 = 4$.\n\n$i=2, P[2]=3$. $T = 5 - 3 = 2$.\nSearch $P[3:] = [4]$ for $\\le 2$.\n`bisect_right(P, 2, lo=3)` returns 3.\nNumber of elements: $3 - 3 = 0$.\nCount = $4 + 0 = 4$.\n\n$i=3$. Stop ($i < N-1$).\n\nTotal count = 4. This matches Example 1.\n\nLet's trace Example 2: `prices = [10, 20]`, `budget = 5`.\nSorted $P = [10, 20]$. $N=2$.\n\n$i=0, P[0]=10$. $T = 5 - 10 = -5$.\nSearch $P[1:] = [20]$ for $\\le -5$.\n`bisect_right(P, -5, lo=1)` returns 1.\nNumber of elements: $1 - 1 = 0$.\nCount = 0.\n\n$i=1$. Stop.\n\nTotal count = 0. This matches Example 2.\n\n### Implementation Details\nWe need to import `bisect` and implement the function using the binary search method.\n\nSince the prompt requires me to write only the function body and assumes access to standard libraries, I will proceed with the implementation.\n\n```python\nimport bisect\n\ndef count_affordable_pairs(prices: list[int], budget: int) -> int:\n    N = len(prices)\n    if N < 2:\n        return 0\n    \n    # 1. Sort the prices O(N log N)\n    prices.sort()\n    \n    count = 0\n    \n    # 2. Iterate through i from 0 to N-2\n    for i in range(N - 1):\n        P_i = prices[i]\n        \n        # Calculate the maximum allowed price for the second item\n        T = budget - P_i\n        \n        # 3. Find the number of elements prices[j] such that j > i and prices[j] <= T.\n        \n        # We use bisect_right on the entire array, starting search from index i + 1.\n        # bisect_right(a, x, lo, hi) returns the insertion point, k, such that \n        # all elements a[j] where j < k satisfy a[j] <= x.\n        \n        # Since we search from lo = i + 1, k is the index of the first element > T.\n        # The indices satisfying the condition are i + 1, i + 2, ..., k - 1.\n        # The count is k - (i + 1).\n        \n        k = bisect.bisect_right(prices, T, lo=i + 1)\n        \n        num_pairs = k - (i + 1)\n        count += num_pairs\n        \n    return count\n```\nThis approach is $O(N \\log N)$ and satisfies the time constraints. I will ensure the final code only includes the required function structure.",
+ "code": "import bisect\n\ndef count_affordable_pairs(prices: list[int], budget: int) -> int:\n    \"\"\"\n    Calculates the number of pairs of distinct items (i < j) whose price sum \n    is less than or equal to the budget.\n    Uses sorting followed by binary search (O(N log N)).\n    \"\"\"\n    N = len(prices)\n    if N < 2:\n        return 0\n    \n    # Step 1: Sort the prices\n    prices.sort()\n    \n    count = 0\n    \n    # Step 2: Iterate through the first element of the potential pair (prices[i])\n    for i in range(N - 1):\n        P_i = prices[i]\n        \n        # Calculate the maximum allowed price for the second item (prices[j])\n        T = budget - P_i\n        \n        # Step 3: Find how many elements prices[j] exist such that j > i and prices[j] <= T.\n        \n        # bisect_right finds the insertion point k such that all elements prices[j] \n        # with j < k satisfy prices[j] <= T.\n        # We restrict the search range to [i + 1, N).\n        k = bisect.bisect_right(prices, T, lo=i + 1)\n        \n        # The number of valid indices j is k - (i + 1).\n        num_pairs = k - (i + 1)\n        count += num_pairs\n        \n    return count\n"
+}

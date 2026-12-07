@@ -1,0 +1,111 @@
+{
+ "model": "gemma4:e4b",
+ "task": "m4_stairs",
+ "level": "보통",
+ "run": 2,
+ "seed": 2,
+ "llm_sec": 13.8,
+ "test_sec": 0.9,
+ "tokens_in": 302,
+ "tokens_out": 2029,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 1070,
+ "passed": true,
+ "n_pass": 10,
+ "n_total": 10,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "n = 0",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "n = 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "도착 칸이 부서짐",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "세 칸 연속 부서짐",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "같은 값 중복",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "나머지가 필요한 크기",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "n = 50만",
+   "verdict": "pass",
+   "sec": 0.176,
+   "detail": ""
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "n = 50만, 부서진 칸 10만",
+   "verdict": "pass",
+   "sec": 0.176,
+   "detail": ""
+  }
+ ],
+ "fail": null,
+ "fail_detail": "",
+ "sample_ok": true,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 부서진 계단 오르기\n\n0번 칸에서 n번 칸까지 계단을 오릅니다. 한 번에 1칸, 2칸, 3칸 중 하나만큼 오를 수 있습니다. broken에 있는 칸은 부서져서 밟을 수 없습니다. n번 칸에 도착하는 방법의 수를 1,000,000,007로 나눈 나머지를 돌려주세요.\n\n제한: 0 <= n <= 500,000, 0 <= len(broken) <= 500,000, broken의 값은 1 이상 n 이하이고 같은 값이 여러 번 나올 수 있습니다.\n\n예 1: n = 4, broken = [] -> 7\n예 2: n = 4, broken = [2] -> 3\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef count_stair_ways(n: int, broken: list[int]) -> int:\n```"
+ },
+ "raw_output": "```python\ndef count_stair_ways(n: int, broken: list[int]) -> int:\n    \"\"\"\n    0번 칸에서 n번 칸까지 계단을 오르는 방법의 수를 계산합니다.\n    한 번에 1, 2, 3칸 오를 수 있으며, broken 칸은 밟을 수 없습니다.\n    \"\"\"\n    MOD = 1_000_000_007\n\n    if n == 0:\n        return 1\n\n    # 부서진 칸을 빠르게 확인하기 위해 set으로 변환\n    broken_set = set(broken)\n\n    # dp[i]는 i번째 칸에 도달하는 방법의 수\n    dp = [0] * (n + 1)\n    \n    # 시작점 (0번 칸)은 항상 1가지 방법으로 도달 가능\n    dp[0] = 1\n\n    for i in range(1, n + 1):\n        # 만약 현재 칸 i가 부서진 칸이라면, 도달 방법의 수는 0이다.\n        if i in broken_set:\n            dp[i] = 0\n            continue\n        \n        # i 칸에 도달하는 방법의 수는 i-1, i-2, i-3 칸에서 오는 방법의 수의 합이다.\n        current_ways = 0\n        \n        # From i-1 (jump 1)\n        if i - 1 >= 0:\n            current_ways = (current_ways + dp[i - 1]) % MOD\n            \n        # From i-2 (jump 2)\n        if i - 2 >= 0:\n            current_ways = (current_ways + dp[i - 2]) % MOD\n            \n        # From i-3 (jump 3)\n        if i - 3 >= 0:\n            current_ways = (current_ways + dp[i - 3]) % MOD\n            \n        dp[i] = current_ways\n        \n    return dp[n]\n```",
+ "thinking": "The user has presented a dynamic programming problem, similar to climbing stairs, but with restrictions (broken steps).\n\nThe goal is to find the number of ways to get from step 0 to step $N$, given that one can jump 1, 2, or 3 steps at a time. Certain steps are forbidden (in `broken`). The result must be modulo $1,000,000,007$.\n\nLet $DP[i]$ be the number of ways to reach step $i$.\n\nBase Case:\n$DP[0] = 1$ (There is one way to be at step 0: starting there).\n\nRecurrence Relation (without broken steps):\n$DP[i] = DP[i-1] + DP[i-2] + DP[i-3]$ for $i \\ge 1$. (We only sum up the ways from valid previous steps).\n\nConstraints and Implementation Details:\n1. $N$ is up to 500,000.\n2. `broken` elements are 1 to $N$.\n3. The modulus $M = 1,000,000,007$.\n\nFirst, let's handle the broken steps. We need an efficient way to check if a step is broken. Since $N$ is up to 500,000, we can pre-process the `broken` list into a set or a boolean array.\n\nLet's define the DP array of size $N+1$.\n\nWe need to initialize $DP[0] = 1$.\n\nWe iterate from $i=1$ to $N$.\n\nIf step $i$ is broken, then $DP[i] = 0$. We cannot land on a broken step.\n\nIf step $i$ is NOT broken:\n$DP[i] = 0$\nIf $i-1 \\ge 0$ and step $i-1$ is not broken, $DP[i] = (DP[i] + DP[i-1]) \\pmod M$.\nIf $i-2 \\ge 0$ and step $i-2$ is not broken, $DP[i] = (DP[i] + DP[i-2]) \\pmod M$.\nIf $i-3 \\ge 0$ and step $i-3$ is not broken, $DP[i] = (DP[i] + DP[i-3]) \\pmod M$.\n\nWait, a crucial detail: The problem states \"broken에 있는 칸은 부서져서 밟을 수 없습니다.\" This means if we reach step $i$, it must not be broken.\n\nIf step $i$ is broken, $DP[i]$ must be 0, regardless of the previous steps.\nIf step $i$ is not broken, $DP[i]$ depends on $DP[i-1], DP[i-2], DP[i-3]$.\n\nHowever, we must ensure that if $DP[j]$ is calculated, it already reflects whether step $j$ is breakable. If $j$ is broken, $DP[j]$ will naturally be 0.\n\nLet's refine the DP structure.\n\n$M = 1,000,000,007$.\n$DP$ array of size $N+1$.\n\n1. Preprocessing: Convert `broken` list into a set for $O(1)$ lookups.\n2. Initialization: $DP[0] = 1$.\n\n3. Iteration $i = 1$ to $N$:\n   a. Check if step $i$ is broken. If it is, $DP[i] = 0$. Continue to the next $i$.\n   b. If step $i$ is not broken:\n      $DP[i] = 0$\n      If $i-1 \\ge 0$: $DP[i] = (DP[i] + DP[i-1]) \\pmod M$\n      If $i-2 \\ge 0$: $DP[i] = (DP[i] + DP[i-2]) \\pmod M$\n      If $i-3 \\ge 0$: $DP[i] = (DP[i] + DP[i-3]) \\pmod M$\n\nLet's trace Example 2: $N=4$, `broken` = [2].\n$M = 10^9 + 7$.\nBroken set $B = \\{2\\}$.\n$DP$ array size 5. $DP = [1, 0, 0, 0, 0]$.\n\n$i=1$: Not broken.\n$DP[1] = DP[0] = 1$.\n$DP = [1, 1, 0, 0, 0]$.\n\n$i=2$: Broken (in $B$).\n$DP[2] = 0$.\n$DP = [1, 1, 0, 0, 0]$.\n\n$i=3$: Not broken.\n$DP[3] = DP[2] + DP[1] + DP[0]$\n$DP[3] = 0 + 1 + 1 = 2$.\n(Ways to 3: (0->1->3), (0->3) -- wait, 0->3 is jump of 3. Okay.)\nPath check for N=3, broken={2}:\n0 -> 1 -> 3 (Valid)\n0 -> 3 (Valid)\nTotal = 2. Correct.\n$DP = [1, 1, 0, 2, 0]$.\n\n$i=4$: Not broken.\n$DP[4] = DP[3] + DP[2] + DP[1]$\n$DP[4] = 2 + 0 + 1 = 3$.\n(Ways to 4:\nFrom 3 (2 ways): Path 0->1->3->4, Path 0->3->4\nFrom 2 (0 ways): None\nFrom 1 (1 way): Path 0->1->4\nTotal = 3). Correct (Matches Example 2).\n\nThe logic seems sound. The time complexity will be $O(N + |broken|)$, which is $O(N)$ since $|broken| \\le N$. Given $N \\le 500,000$, this is efficient enough for a 2-second limit.\n\nLet's implement the function. We must use the modulus $M$ consistently.\n\nThe constraints mention $0 \\le N$.\nIf $N=0$, we start at 0, so the count is 1.\nIf $N=1, 2, 3$ and no breaks, the counts are 1, 2, 4.\n\nIf $N=0$, the loop runs 0 times, and we should return $DP[0]=1$.\n\nLet's handle the initialization based on $N$.\n\nIf $N=0$: return 1.\n\nIf $N > 0$:\nWe need $DP$ array of size $N+1$.\n\nThe implementation looks straightforward based on the DP recurrence defined above.",
+ "code": "def count_stair_ways(n: int, broken: list[int]) -> int:\n    \"\"\"\n    0번 칸에서 n번 칸까지 계단을 오르는 방법의 수를 계산합니다.\n    한 번에 1, 2, 3칸 오를 수 있으며, broken 칸은 밟을 수 없습니다.\n    \"\"\"\n    MOD = 1_000_000_007\n\n    if n == 0:\n        return 1\n\n    # 부서진 칸을 빠르게 확인하기 위해 set으로 변환\n    broken_set = set(broken)\n\n    # dp[i]는 i번째 칸에 도달하는 방법의 수\n    dp = [0] * (n + 1)\n    \n    # 시작점 (0번 칸)은 항상 1가지 방법으로 도달 가능\n    dp[0] = 1\n\n    for i in range(1, n + 1):\n        # 만약 현재 칸 i가 부서진 칸이라면, 도달 방법의 수는 0이다.\n        if i in broken_set:\n            dp[i] = 0\n            continue\n        \n        # i 칸에 도달하는 방법의 수는 i-1, i-2, i-3 칸에서 오는 방법의 수의 합이다.\n        current_ways = 0\n        \n        # From i-1 (jump 1)\n        if i - 1 >= 0:\n            current_ways = (current_ways + dp[i - 1]) % MOD\n            \n        # From i-2 (jump 2)\n        if i - 2 >= 0:\n            current_ways = (current_ways + dp[i - 2]) % MOD\n            \n        # From i-3 (jump 3)\n        if i - 3 >= 0:\n            current_ways = (current_ways + dp[i - 3]) % MOD\n            \n        dp[i] = current_ways\n        \n    return dp[n]\n"
+}

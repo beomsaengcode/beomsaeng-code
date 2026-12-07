@@ -1,0 +1,127 @@
+{
+ "model": "gemma4:e4b",
+ "task": "e3_ticket",
+ "level": "쉬움",
+ "run": 3,
+ "seed": 3,
+ "llm_sec": 15.7,
+ "test_sec": 0.6,
+ "tokens_in": 395,
+ "tokens_out": 2481,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 988,
+ "passed": false,
+ "n_pass": 10,
+ "n_total": 12,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "빈 문자열",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "소문자",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "9글자",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "11글자",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "맞는 다른 번호",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "전각 숫자",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 False, 낸 답 True"
+  },
+  {
+   "i": 8,
+   "kind": "edge",
+   "note": "윗첨자 숫자",
+   "verdict": "runtime_error",
+   "sec": null,
+   "detail": "ValueError: invalid literal for int() with base 10: '²' (줄 37)"
+  },
+  {
+   "i": 9,
+   "kind": "edge",
+   "note": "독일어 대문자",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 10,
+   "kind": "edge",
+   "note": "가운데 공백",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 11,
+   "kind": "big",
+   "note": "100만 글자",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  }
+ ],
+ "fail": "wrong_answer",
+ "fail_detail": "전각 숫자: 정답 False, 낸 답 True",
+ "sample_ok": true,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 기차표 번호 검사\n\n기차표 번호 code가 규칙에 맞으면 True, 아니면 False를 돌려주세요.\n1. 길이는 정확히 10글자입니다.\n2. 1~2번째 글자는 영어 대문자 A~Z입니다.\n3. 3~10번째 글자는 숫자 0~9입니다. (A~Z, 0~9는 아스키 글자만 인정합니다.)\n4. 3~9번째 숫자 7개 중 홀수 번째(1, 3, 5, 7번째)는 그대로, 짝수 번째(2, 4, 6번째)는 2배 해서 모두 더한 값을 10으로 나눈 나머지가 10번째 숫자와 같아야 합니다.\n\n제한: 0 <= len(code) <= 1,000,000, code에는 아무 유니코드 글자나 올 수 있습니다.\n\n예 1: code = \"KR12345670\" -> True (1+3+5+7 + 2*(2+4+6) = 40, 40 % 10 = 0)\n예 2: code = \"KR12345671\" -> False\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef valid_ticket(code: str) -> bool:\n```"
+ },
+ "raw_output": "```python\ndef valid_ticket(code: str) -> bool:\n    \"\"\"\n    기차표 번호 code가 주어진 규칙에 맞는지 검사합니다.\n    \"\"\"\n    \n    # Rule 1: 길이는 정확히 10글자입니다.\n    if len(code) != 10:\n        return False\n\n    # Rule 2: 1~2번째 글자는 영어 대문자 A~Z입니다.\n    if not ('A' <= code[0] <= 'Z' and 'A' <= code[1] <= 'Z'):\n        return False\n\n    # Rule 3: 3~10번째 글자는 숫자 0~9입니다.\n    for i in range(2, 10):\n        if not code[i].isdigit():\n            return False\n    \n    # Rule 4: 체크섬 계산\n    # 3~9번째 숫자 7개 (인덱스 2~8)를 사용합니다.\n    # 홀수 번째 (인덱스 2, 4, 6, 8)는 그대로 (1배)\n    # 짝수 번째 (인덱스 3, 5, 7)는 2배\n    \n    total_sum = 0\n    \n    # 인덱스 2, 4, 6, 8 (홀수 번째)\n    for i in [2, 4, 6, 8]:\n        digit = int(code[i])\n        total_sum += digit\n        \n    # 인덱스 3, 5, 7 (짝수 번째)\n    for i in [3, 5, 7]:\n        digit = int(code[i])\n        total_sum += 2 * digit\n        \n    # 10번째 숫자 (인덱스 9)와 비교\n    expected_check_digit = int(code[9])\n    calculated_check_digit = total_sum % 10\n    \n    return calculated_check_digit == expected_check_digit\n```",
+ "thinking": "Thinking Process:\n\n1.  **Understand the Goal:** The task is to implement a Python function `valid_ticket(code: str) -> bool` that checks if a given string `code` (a train ticket number) adheres to a specific set of rules.\n\n2.  **Analyze the Rules:**\n\n    *   **Rule 1: Length:** Exactly 10 characters.\n    *   **Rule 2: First 2 characters (Index 0, 1):** English uppercase letters (A-Z).\n    *   **Rule 3: Last 8 characters (Index 2 to 9):** Digits (0-9).\n    *   **Rule 4: Checksum/Calculation (Applied to the 8 digits):**\n        *   Digits involved: $D_3$ through $D_{10}$ (Indices 2 through 9).\n        *   There are 8 digits. The rule references 7 positions (3 to 9) and the 10th position. Let's clarify the indexing.\n        *   Code: $C_1 C_2 D_3 D_4 D_5 D_6 D_7 D_8 D_9 D_{10}$\n        *   Digits: $D_3, D_4, ..., D_{10}$. (Indices 2 to 9).\n        *   Rule 4 says: \"3~9번째 숫자 7개 중 홀수 번째(1, 3, 5, 7번째)는 그대로, 짝수 번째(2, 4, 6번째)는 2배 해서 모두 더한 값을 10으로 나눈 나머지가 10번째 숫자와 같아야 합니다.\"\n\n        *   Let's map the positions (3 to 9) to the digits in the code:\n            *   Position 3 (Index 2): $D_3$\n            *   Position 4 (Index 3): $D_4$\n            *   Position 5 (Index 4): $D_5$\n            *   Position 6 (Index 5): $D_6$\n            *   Position 7 (Index 6): $D_7$\n            *   Position 8 (Index 7): $D_8$\n            *   Position 9 (Index 8): $D_9$\n            *   Position 10 (Index 9): $D_{10}$ (The check digit)\n\n        *   The calculation is based on the 7 digits from position 3 to 9 ($D_3$ through $D_9$).\n        *   Positions 1, 3, 5, 7 (relative to the 7 digits $D_3$ to $D_9$): $D_3, D_5, D_7, D_9$. (Indices 2, 4, 6, 8).\n        *   Positions 2, 4, 6 (relative to the 7 digits $D_3$ to $D_9$): $D_4, D_6, D_8$. (Indices 3, 5, 7).\n\n        *   Sum = (Sum of Odd Position Digits) + 2 * (Sum of Even Position Digits)\n        *   Sum = $(D_3 + D_5 + D_7 + D_9) + 2 \\times (D_4 + D_6 + D_8)$\n\n        *   Condition: $\\text{Sum} \\pmod{10} = D_{10}$\n\n3.  **Implementation Steps (Step-by-Step Check):**\n\n    *   **Step 1: Length Check (Rule 1)**\n        *   If `len(code)` != 10, return `False`.\n\n    *   **Step 2: Character Type Checks (Rules 2 & 3)**\n        *   $C_1, C_2$: Must be uppercase letters. Use `code[i].isupper()` and check if it's an ASCII letter (A-Z).\n        *   $D_3$ through $D_{10}$: Must be digits. Use `code[i].isdigit()`.\n\n    *   **Step 3: Calculation (Rule 4)**\n        *   Extract the relevant digits (Index 2 through 9).\n        *   Convert them to integers.\n        *   Calculate the sum based on the specified pattern.\n        *   Check if the result modulo 10 matches the last digit (`code[9]`).\n\n4.  **Refining Code Structure (Python implementation):**\n\n    *   **Rule 1 & 2 (Prefix):**\n        ```python\n        if len(code) != 10:\n            return False\n        if not code[0].isupper() or not code[0].isalpha() or not code[1].isupper() or not code[1].isalpha():\n            # A simpler way is just checking if it's in 'A'-'Z'\n            # Since the prompt mentions A-Z are ASCII characters, .isalpha() is good, but we must ensure it's uppercase.\n            if not ('A' <= code[0] <= 'Z' and 'A' <= code[1] <= 'Z'):\n                return False\n        ```\n\n    *   **Rule 3 (Digits):**\n        ```python\n        for i in range(2, 10):\n            if not code[i].isdigit():\n                return False\n        ```\n        (Combining checks is usually cleaner, but let's proceed sequentially.)\n\n    *   **Rule 4 (Checksum):**\n        *   Digits are at indices 2, 3, 4, 5, 6, 7, 8, 9.\n        *   $D_3$ (Index 2), $D_5$ (Index 4), $D_7$ (Index 6), $D_9$ (Index 8) -> Odd positions (Multiplier 1).\n        *   $D_4$ (Index 3), $D_6$ (Index 5), $D_8$ (Index 7) -> Even positions (Multiplier 2).\n        *   $D_{10}$ (Index 9) -> Check digit.\n\n        ```python\n        total_sum = 0\n        \n        # Odd positions (1st, 3rd, 5th, 7th of the 7 digits: Indices 2, 4, 6, 8)\n        # i = 2, 4, 6, 8\n        for i in [2, 4, 6, 8]:\n            digit = int(code[i])\n            total_sum += digit\n            \n        # Even positions (2nd, 4th, 6th of the 7 digits: Indices 3, 5, 7)\n        # i = 3, 5, 7\n        for i in [3, 5, 7]:\n            digit = int(code[i])\n            total_sum += 2 * digit\n            \n        # Check if the modulo 10 matches the 10th digit (Index 9)\n        expected_check_digit = int(code[9])\n        calculated_check_digit = total_sum % 10\n        \n        return calculated_check_digit == expected_check_digit\n        ```\n\n5.  **Final Review and Consolidation:** Combine all steps into the function, ensuring efficiency.\n\n    *Self-Correction Check (Example 1):* `code = \"KR12345670\"`\n    *   Length = 10. OK.\n    *   KR is A-Z. OK.\n    *   12345670 is digits. OK.\n    *   Odd indices (2, 4, 6, 8): 1, 3, 5, 7. Sum = 1 + 3 + 5 + 7 = 16.\n    *   Even indices (3, 5, 7): 2, 4, 6. Sum = 2 + 4 + 6 = 12. Contribution: 2 * 12 = 24.\n    *   Total Sum = 16 + 24 = 40.\n    *   Check digit (Index 9): 0.\n    *   40 % 10 = 0. Matches. -> True. (Matches example description).\n\n    *Self-Correction Check (Example 2):* `code = \"KR12345671\"`\n    *   Length = 10. OK.\n    *   KR is A-Z. OK.\n    *   Digits. OK.\n    *   Total Sum = 40.\n    *   Check digit (Index 9): 1.\n    *   40 % 10 = 0. Does not match 1. -> False. (Matches example description).\n\n6.  **Produce the final code block.** (The structure looks sound.)",
+ "code": "def valid_ticket(code: str) -> bool:\n    \"\"\"\n    기차표 번호 code가 주어진 규칙에 맞는지 검사합니다.\n    \"\"\"\n    \n    # Rule 1: 길이는 정확히 10글자입니다.\n    if len(code) != 10:\n        return False\n\n    # Rule 2: 1~2번째 글자는 영어 대문자 A~Z입니다.\n    if not ('A' <= code[0] <= 'Z' and 'A' <= code[1] <= 'Z'):\n        return False\n\n    # Rule 3: 3~10번째 글자는 숫자 0~9입니다.\n    for i in range(2, 10):\n        if not code[i].isdigit():\n            return False\n    \n    # Rule 4: 체크섬 계산\n    # 3~9번째 숫자 7개 (인덱스 2~8)를 사용합니다.\n    # 홀수 번째 (인덱스 2, 4, 6, 8)는 그대로 (1배)\n    # 짝수 번째 (인덱스 3, 5, 7)는 2배\n    \n    total_sum = 0\n    \n    # 인덱스 2, 4, 6, 8 (홀수 번째)\n    for i in [2, 4, 6, 8]:\n        digit = int(code[i])\n        total_sum += digit\n        \n    # 인덱스 3, 5, 7 (짝수 번째)\n    for i in [3, 5, 7]:\n        digit = int(code[i])\n        total_sum += 2 * digit\n        \n    # 10번째 숫자 (인덱스 9)와 비교\n    expected_check_digit = int(code[9])\n    calculated_check_digit = total_sum % 10\n    \n    return calculated_check_digit == expected_check_digit\n"
+}

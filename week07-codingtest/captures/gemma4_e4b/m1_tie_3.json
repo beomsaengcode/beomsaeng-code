@@ -1,0 +1,119 @@
+{
+ "model": "gemma4:e4b",
+ "task": "m1_tie",
+ "level": "보통",
+ "run": 3,
+ "seed": 3,
+ "llm_sec": 12.9,
+ "test_sec": 0.7,
+ "tokens_in": 247,
+ "tokens_out": 1918,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 1110,
+ "passed": true,
+ "n_pass": 11,
+ "n_total": 11,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "빈 문자열",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "한 글자",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "처음부터 끝까지",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "맨 앞부터 같은 구간",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "B로 시작",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "중간만",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "20만 무작위",
+   "verdict": "pass",
+   "sec": 0.031,
+   "detail": ""
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "R 10만 뒤 B 10만",
+   "verdict": "pass",
+   "sec": 0.04,
+   "detail": ""
+  },
+  {
+   "i": 10,
+   "kind": "big",
+   "note": "R만 20만",
+   "verdict": "pass",
+   "sec": 0.03,
+   "detail": ""
+  }
+ ],
+ "fail": null,
+ "fail_detail": "",
+ "sample_ok": true,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 점수가 같은 가장 긴 구간\n\n두 팀 R과 B의 득점 기록 s가 있습니다. 글자 하나가 그 팀의 1점입니다. 이어진 구간(부분 문자열) 중 R 점수와 B 점수가 같은 가장 긴 구간의 길이를 돌려주세요. 그런 구간이 없으면 0입니다.\n\n제한: 0 <= len(s) <= 200,000, s는 'R'과 'B'로만 되어 있습니다.\n\n예 1: s = \"RRBRB\" -> 4\n예 2: s = \"RRR\" -> 0\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef longest_tie(s: str) -> int:\n```"
+ },
+ "raw_output": "```python\ndef longest_tie(s: str) -> int:\n    \"\"\"\n    두 팀 R과 B의 득점 기록 s에서 R 점수와 B 점수가 같은 가장 긴 구간의 길이를 반환합니다.\n    \"\"\"\n    \n    # current_sum: R을 +1, B를 -1로 간주한 현재까지의 누적 합 (Prefix Sum).\n    current_sum = 0\n    \n    # first_occurrence: 특정 누적 합이 처음 나타난 인덱스를 저장하는 맵.\n    # 0점의 경우는 구간 시작 전(인덱스 0)에 존재한다고 간주하므로 {0: 0}로 초기화.\n    first_occurrence = {0: 0}\n    \n    max_length = 0\n    \n    for i in range(len(s)):\n        # 현재 문자에 따라 누적 합 업데이트\n        if s[i] == 'R':\n            current_sum += 1\n        else:  # s[i] == 'B'\n            current_sum -= 1\n            \n        # 현재 누적 합이 이전에 기록된 적이 있는지 확인\n        if current_sum in first_occurrence:\n            # 만약 기록된 적이 있다면, 그 지점(start_index)부터 현재 인덱스+1까지의 구간에서\n            # 누적 합 변화가 0이므로 R과 B의 수가 동일하다.\n            start_index = first_occurrence[current_sum]\n            \n            # 현재 구간의 길이: (현재 인덱스 + 1) - start_index\n            current_length = (i + 1) - start_index\n            max_length = max(max_length, current_length)\n        else:\n            # 처음 나타난 누적 합이라면, 이 인덱스를 기록해 둠.\n            first_occurrence[current_sum] = i + 1\n            \n    return max_length\n```",
+ "thinking": "The user has presented a problem that asks for the length of the longest continuous substring (segment) of a string $s$, where $s$ consists only of 'R' and 'B', such that the count of 'R's equals the count of 'B's within that substring.\n\nLet $s$ be the input string. $N = \\text{len}(s)$.\nWe are looking for $\\max (j - i + 1)$ such that $0 \\le i \\le j < N$ and $\\text{count}_R(s[i:j+1]) = \\text{count}_B(s[i:j+1])$.\n\nThis problem can be transformed into a prefix sum problem.\n\nLet's define a value for each character:\nIf $s[k] = 'R'$, assign a value of $+1$.\nIf $s[k] = 'B'$, assign a value of $-1$.\n\nLet $P[k]$ be the prefix sum up to index $k-1$ (i.e., $P[k] = \\sum_{l=0}^{k-1} \\text{value}(s[l])$). We need $N+1$ prefix sums, where $P[0] = 0$.\n\nIf a substring $s[i:j+1]$ has equal counts of 'R' and 'B', it means the net difference (R count - B count) within that substring is zero.\n\nThe net difference of $s[i:j+1]$ is $P[j+1] - P[i]$.\nWe want $P[j+1] - P[i] = 0$, which means $P[j+1] = P[i]$.\n\nWe are looking for the maximum length $L = (j+1) - i$ such that $P[j+1] = P[i]$, where $0 \\le i < j+1 \\le N$.\n\nThis is a classic problem solvable using a hash map to store the first occurrence of each prefix sum value.\n\nAlgorithm:\n1. Initialize a dictionary (or hash map) `first_occurrence` to store the mapping from prefix sum value to the smallest index $i$ where that sum $P[i]$ was achieved.\n2. Initialize $P[0] = 0$. Store this: `first_occurrence[0] = 0`.\n3. Initialize `max_length = 0`.\n4. Iterate through the string $s$ from index $k=0$ to $N-1$.\n    a. Update the current prefix sum $P[k+1]$. If $s[k] = 'R'$, $P_{current} = P_{previous} + 1$. If $s[k] = 'B'$, $P_{current} = P_{previous} - 1$.\n    b. Let $P_{current}$ be the prefix sum up to index $k+1$.\n    c. Check if $P_{current}$ is already in `first_occurrence`.\n        i. If it is, it means we found a starting index $i = \\text{first\\_occurrence}[P_{current}]$ such that $P[k+1] = P[i]$. The length of this segment is $(k+1) - i$. Update `max_length = \\max(\\text{max\\_length}, k+1 - i)$.\n        ii. If it is not, store the current index $k+1$ in the map: `first_occurrence[P_{current}] = k+1$.\n\nLet's trace Example 1: $s = \"RRBRB\"$. $N=5$.\n\n$P[0] = 0$. `first_occurrence = {0: 0}`. `max_length = 0`.\n\nk=0, s[0]='R'. $P[1] = 1$.\n1 is not in `first_occurrence`. `first_occurrence = {0: 0, 1: 1}`.\n\nk=1, s[1]='R'. $P[2] = 2$.\n2 is not in `first_occurrence`. `first_occurrence = {0: 0, 1: 1, 2: 2}`.\n\nk=2, s[2]='B'. $P[3] = 1$.\n1 IS in `first_occurrence`. $i = 1$. Length = $k+1 - i = 3 - 1 = 2$.\n`max_length = max(0, 2) = 2$.\n(Note: We do NOT update `first_occurrence[1]` because we want the earliest index, which is 1).\n\nk=3, s[3]='R'. $P[4] = 2$.\n2 IS in `first_occurrence`. $i = 2$. Length = $k+1 - i = 4 - 2 = 2$.\n`max_length = max(2, 2) = 2$.\n\nk=4, s[4]='B'. $P[5] = 1$.\n1 IS in `first_occurrence`. $i = 1$. Length = $k+1 - i = 5 - 1 = 4$.\n`max_length = max(2, 4) = 4$.\n\nResult: 4. Matches Example 1.\n\nLet's trace Example 2: $s = \"RRR\"$. $N=3$.\n\n$P[0] = 0$. `first_occurrence = {0: 0}`. `max_length = 0$.\n\nk=0, s[0]='R'. $P[1] = 1$.\n1 is not in `first_occurrence`. `first_occurrence = {0: 0, 1: 1}`.\n\nk=1, s[1]='R'. $P[2] = 2$.\n2 is not in `first_occurrence`. `first_occurrence = {0: 0, 1: 1, 2: 2}`.\n\nk=2, s[2]='R'. $P[3] = 3$.\n3 is not in `first_occurrence`. `first_occurrence = {0: 0, 1: 1, 2: 2, 3: 3}`.\n\nResult: 0. Matches Example 2.\n\nThe time complexity is $O(N)$ because we iterate through the string once, and dictionary lookups/insertions are $O(1)$ average time. Given $N \\le 200,000$, this is efficient enough.\n\nImplementation details:\nWe need to maintain `current_sum` and use a dictionary.\n\nLet's write the code structure.",
+ "code": "def longest_tie(s: str) -> int:\n    \"\"\"\n    두 팀 R과 B의 득점 기록 s에서 R 점수와 B 점수가 같은 가장 긴 구간의 길이를 반환합니다.\n    \"\"\"\n    \n    # current_sum: R을 +1, B를 -1로 간주한 현재까지의 누적 합 (Prefix Sum).\n    current_sum = 0\n    \n    # first_occurrence: 특정 누적 합이 처음 나타난 인덱스를 저장하는 맵.\n    # 0점의 경우는 구간 시작 전(인덱스 0)에 존재한다고 간주하므로 {0: 0}로 초기화.\n    first_occurrence = {0: 0}\n    \n    max_length = 0\n    \n    for i in range(len(s)):\n        # 현재 문자에 따라 누적 합 업데이트\n        if s[i] == 'R':\n            current_sum += 1\n        else:  # s[i] == 'B'\n            current_sum -= 1\n            \n        # 현재 누적 합이 이전에 기록된 적이 있는지 확인\n        if current_sum in first_occurrence:\n            # 만약 기록된 적이 있다면, 그 지점(start_index)부터 현재 인덱스+1까지의 구간에서\n            # 누적 합 변화가 0이므로 R과 B의 수가 동일하다.\n            start_index = first_occurrence[current_sum]\n            \n            # 현재 구간의 길이: (현재 인덱스 + 1) - start_index\n            current_length = (i + 1) - start_index\n            max_length = max(max_length, current_length)\n        else:\n            # 처음 나타난 누적 합이라면, 이 인덱스를 기록해 둠.\n            first_occurrence[current_sum] = i + 1\n            \n    return max_length\n"
+}

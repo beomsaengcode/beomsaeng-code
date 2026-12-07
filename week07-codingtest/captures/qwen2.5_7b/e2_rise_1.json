@@ -1,0 +1,111 @@
+{
+ "model": "qwen2.5:7b",
+ "task": "e2_rise",
+ "level": "쉬움",
+ "run": 1,
+ "seed": 1,
+ "llm_sec": 3.8,
+ "test_sec": 0.6,
+ "tokens_in": 309,
+ "tokens_out": 114,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 346,
+ "passed": true,
+ "n_pass": 10,
+ "n_total": 10,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "빈 배열",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "하루뿐",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "같은 기온만",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "폭이 같으면 이른 날",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "영하",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "첫날 다음이 답",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "20만 일 무작위",
+   "verdict": "pass",
+   "sec": 0.012,
+   "detail": ""
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "20만 일 계속 내림",
+   "verdict": "pass",
+   "sec": 0.012,
+   "detail": ""
+  }
+ ],
+ "fail": null,
+ "fail_detail": "",
+ "sample_ok": true,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 가장 많이 오른 날\n\ntemps[i]는 i번째 날(0부터)의 기온입니다. 전날보다 오른 폭 temps[i] - temps[i-1]이 가장 큰 날 i를 돌려주세요. 오른 폭이 같으면 더 이른 날을 돌려줍니다. 전날보다 오른 날(폭이 0보다 큰 날)이 하나도 없으면 -1을 돌려줍니다.\n\n제한: 0 <= len(temps) <= 200,000, -50 <= temps[i] <= 50\n\n예 1: temps = [3, 5, 4, 8, 9] -> 3\n예 2: temps = [5, 5, 2] -> -1\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef biggest_rise_day(temps: list[int]) -> int:\n```"
+ },
+ "raw_output": "```python\ndef biggest_rise_day(temps: list[int]) -> int:\n    max_diff = -1\n    max_index = -1\n    for i in range(1, len(temps)):\n        diff = temps[i] - temps[i-1]\n        if diff > 0 and (max_diff < diff or (max_diff == diff and i-1 < max_index)):\n            max_diff = diff\n            max_index = i-1\n    return max_index + 1 if max_diff > 0 else -1\n```",
+ "thinking": null,
+ "code": "def biggest_rise_day(temps: list[int]) -> int:\n    max_diff = -1\n    max_index = -1\n    for i in range(1, len(temps)):\n        diff = temps[i] - temps[i-1]\n        if diff > 0 and (max_diff < diff or (max_diff == diff and i-1 < max_index)):\n            max_diff = diff\n            max_index = i-1\n    return max_index + 1 if max_diff > 0 else -1\n"
+}

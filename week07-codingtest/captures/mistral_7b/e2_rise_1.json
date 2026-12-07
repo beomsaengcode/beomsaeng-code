@@ -1,0 +1,111 @@
+{
+ "model": "mistral:7b",
+ "task": "e2_rise",
+ "level": "쉬움",
+ "run": 1,
+ "seed": 1,
+ "llm_sec": 7.7,
+ "test_sec": 0.6,
+ "tokens_in": 414,
+ "tokens_out": 418,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 311,
+ "passed": false,
+ "n_pass": 5,
+ "n_total": 10,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 -1, 낸 답 0"
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "빈 배열",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "하루뿐",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 -1, 낸 답 0"
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "같은 기온만",
+   "verdict": "wrong_answer",
+   "sec": 0.0,
+   "detail": "정답 -1, 낸 답 0"
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "폭이 같으면 이른 날",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "영하",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "첫날 다음이 답",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "20만 일 무작위",
+   "verdict": "wrong_answer",
+   "sec": 0.008,
+   "detail": "정답 -1, 낸 답 0"
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "20만 일 계속 내림",
+   "verdict": "wrong_answer",
+   "sec": 0.009,
+   "detail": "정답 -1, 낸 답 0"
+  }
+ ],
+ "fail": "wrong_answer",
+ "fail_detail": "예 2: 정답 -1, 낸 답 0",
+ "sample_ok": false,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 가장 많이 오른 날\n\ntemps[i]는 i번째 날(0부터)의 기온입니다. 전날보다 오른 폭 temps[i] - temps[i-1]이 가장 큰 날 i를 돌려주세요. 오른 폭이 같으면 더 이른 날을 돌려줍니다. 전날보다 오른 날(폭이 0보다 큰 날)이 하나도 없으면 -1을 돌려줍니다.\n\n제한: 0 <= len(temps) <= 200,000, -50 <= temps[i] <= 50\n\n예 1: temps = [3, 5, 4, 8, 9] -> 3\n예 2: temps = [5, 5, 2] -> -1\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef biggest_rise_day(temps: list[int]) -> int:\n```"
+ },
+ "raw_output": " ```python\ndef biggest_rise_day(temps: list[int]) -> int:\n    if not temps:\n        return -1\n\n    max_diff, max_day = 0, 0\n    for i, temp in enumerate(temps):\n        if temp > temps[max_day] and (max_diff < temp - temps[i - 1] or not max_day):\n            max_diff, max_day = temp - temps[i - 1], i\n\n    return max_day\n```\n\n이 함수는 입력된 기온 리스트 `temps`에서 전날보다 오른 폭이 가장 큰 날을 찾습니다. 전날보다 오른 날이 하나도 없으면 -1을 반환합니다.\n\n이 함수는 리스트 순회 방법을 이용하여 문제를 해결합니다. `max_diff`와 `max_day` 변수를 사용하여 가장 큰 오른 폭과 해당 날짜를 저장합니다. 각 요소 `temp`에 대해, 전날보다 오른 폭이 더 큰 경우 `max_diff`와 `max_day`를 업데이트합니다. 또한, 이전 날과의 오른 폭이 가장 큰 경우(`max_diff`)와 이전 날보다 더 이른 경우(`not max_day`)에만 업데이트하여, 가장 이른 날을 선택합니다.",
+ "thinking": null,
+ "code": "def biggest_rise_day(temps: list[int]) -> int:\n    if not temps:\n        return -1\n\n    max_diff, max_day = 0, 0\n    for i, temp in enumerate(temps):\n        if temp > temps[max_day] and (max_diff < temp - temps[i - 1] or not max_day):\n            max_diff, max_day = temp - temps[i - 1], i\n\n    return max_day\n"
+}

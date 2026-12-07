@@ -1,0 +1,111 @@
+{
+ "model": "qwen2.5:7b",
+ "task": "h3_stack",
+ "level": "어려움",
+ "run": 2,
+ "seed": 2,
+ "llm_sec": 4.2,
+ "test_sec": 1.0,
+ "tokens_in": 347,
+ "tokens_out": 143,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 499,
+ "passed": false,
+ "n_pass": 8,
+ "n_total": 10,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.001,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.001,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "빈 목록",
+   "verdict": "pass",
+   "sec": 0.001,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "하나",
+   "verdict": "pass",
+   "sec": 0.001,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "가로가 모두 같음",
+   "verdict": "wrong_answer",
+   "sec": 0.001,
+   "detail": "정답 3, 낸 답 1"
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "세로가 모두 같음",
+   "verdict": "pass",
+   "sec": 0.001,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "엇갈림",
+   "verdict": "pass",
+   "sec": 0.001,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "같은 가로 섞임",
+   "verdict": "wrong_answer",
+   "sec": 0.001,
+   "detail": "정답 4, 낸 답 3"
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "20만 무작위",
+   "verdict": "pass",
+   "sec": 0.234,
+   "detail": ""
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "20만 개 같은 상자",
+   "verdict": "pass",
+   "sec": 0.092,
+   "detail": ""
+  }
+ ],
+ "fail": "wrong_answer",
+ "fail_detail": "가로가 모두 같음: 정답 3, 낸 답 1",
+ "sample_ok": true,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 상자 쌓기 (같은 크기 허용)\n\nboxes[i] = [w, h]는 상자의 가로와 세로입니다. 상자는 돌릴 수 없습니다. 상자 A 위에 상자 B를 올리려면 B의 가로 <= A의 가로, B의 세로 <= A의 세로여야 합니다 (같아도 됩니다). 상자를 골라 한 줄로 쌓을 때 최대 몇 개까지 쌓을 수 있는지 돌려주세요.\n\n제한: 0 <= len(boxes) <= 200,000, 1 <= w, h <= 1,000,000,000\n\n예 1: boxes = [[3, 3], [1, 2], [2, 1], [2, 2]] -> 3\n예 2: boxes = [[5, 5], [5, 5]] -> 2\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef max_stack(boxes: list[list[int]]) -> int:\n```"
+ },
+ "raw_output": "```python\ndef max_stack(boxes: list[list[int]]) -> int:\n    from bisect import bisect_right\n    \n    def is_stackable(a, b):\n        return b[0] <= a[0] and b[1] <= a[1]\n    \n    def lis():\n        sorted_boxes = sorted(boxes, key=lambda x: (x[0], -x[1]))\n        dp = []\n        for box in sorted_boxes:\n            idx = bisect_right(dp, box[1])\n            if idx == len(dp):\n                dp.append(box[1])\n            else:\n                dp[idx] = box[1]\n        return len(dp)\n    \n    return lis()\n```",
+ "thinking": null,
+ "code": "def max_stack(boxes: list[list[int]]) -> int:\n    from bisect import bisect_right\n    \n    def is_stackable(a, b):\n        return b[0] <= a[0] and b[1] <= a[1]\n    \n    def lis():\n        sorted_boxes = sorted(boxes, key=lambda x: (x[0], -x[1]))\n        dp = []\n        for box in sorted_boxes:\n            idx = bisect_right(dp, box[1])\n            if idx == len(dp):\n                dp.append(box[1])\n            else:\n                dp[idx] = box[1]\n        return len(dp)\n    \n    return lis()\n"
+}

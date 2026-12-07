@@ -1,0 +1,111 @@
+{
+ "model": "gemma4:e4b",
+ "task": "e2_rise",
+ "level": "쉬움",
+ "run": 2,
+ "seed": 2,
+ "llm_sec": 12.3,
+ "test_sec": 0.6,
+ "tokens_in": 283,
+ "tokens_out": 1657,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 820,
+ "passed": true,
+ "n_pass": 10,
+ "n_total": 10,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "빈 배열",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "하루뿐",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "같은 기온만",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "폭이 같으면 이른 날",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "영하",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "첫날 다음이 답",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "20만 일 무작위",
+   "verdict": "pass",
+   "sec": 0.012,
+   "detail": ""
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "20만 일 계속 내림",
+   "verdict": "pass",
+   "sec": 0.012,
+   "detail": ""
+  }
+ ],
+ "fail": null,
+ "fail_detail": "",
+ "sample_ok": true,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 가장 많이 오른 날\n\ntemps[i]는 i번째 날(0부터)의 기온입니다. 전날보다 오른 폭 temps[i] - temps[i-1]이 가장 큰 날 i를 돌려주세요. 오른 폭이 같으면 더 이른 날을 돌려줍니다. 전날보다 오른 날(폭이 0보다 큰 날)이 하나도 없으면 -1을 돌려줍니다.\n\n제한: 0 <= len(temps) <= 200,000, -50 <= temps[i] <= 50\n\n예 1: temps = [3, 5, 4, 8, 9] -> 3\n예 2: temps = [5, 5, 2] -> -1\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef biggest_rise_day(temps: list[int]) -> int:\n```"
+ },
+ "raw_output": "```python\ndef biggest_rise_day(temps: list[int]) -> int:\n    \"\"\"\n    가장 많이 오른 날의 인덱스를 반환합니다.\n    오른 폭이 같으면 더 이른 날을 반환합니다.\n    오른 날이 없으면 -1을 반환합니다.\n    \"\"\"\n    N = len(temps)\n    \n    # 0 또는 1개의 요소가 있다면, 비교할 날이 없으므로 -1 반환\n    if N < 2:\n        return -1\n    \n    # 최대 상승폭을 추적합니다. 초기값은 0 이하로 설정하여 양수인 상승폭만 고려합니다.\n    max_rise = -1\n    # 해당 최대 상승폭을 기록한 날짜 인덱스를 추적합니다.\n    result_index = -1\n    \n    # i=1 부터 N-1 까지 반복하며 전날과의 차이를 계산합니다.\n    for i in range(1, N):\n        current_rise = temps[i] - temps[i-1]\n        \n        # 상승폭이 0보다 커야 합니다.\n        if current_rise > 0:\n            # 현재 상승폭이 기록된 최대 상승폭보다 크다면 갱신합니다.\n            # (동일한 상승폭인 경우는 i가 더 크므로 갱신하지 않아 더 이른 날을 유지합니다.)\n            if current_rise > max_rise:\n                max_rise = current_rise\n                result_index = i\n                \n    return result_index\n```",
+ "thinking": "The user wants me to implement a Python function `biggest_rise_day(temps: list[int]) -> int`.\nThis function takes a list of daily temperatures `temps` and should return the index of the day where the temperature increased the most compared to the previous day.\n\nHere are the rules:\n1. Calculate the rise for each day $i$ (where $i > 0$): $rise_i = temps[i] - temps[i-1]$.\n2. Find the day $i$ (index) where $rise_i$ is maximal.\n3. If there are multiple days with the same maximal rise, return the index of the earlier day.\n4. If no temperature increase (i.e., $rise_i \\le 0$ for all $i > 0$), return -1.\n\nConstraints:\n$0 \\le \\text{len}(\\text{temps}) \\le 200,000$.\n$-50 \\le \\text{temps}[i] \\le 50$.\nTime limit: 2 seconds.\n\nLet's analyze the complexity requirement. $N$ is up to $200,000$. A single pass solution $O(N)$ should be sufficient.\n\nEdge cases:\n1. Empty input list (`len(temps) == 0`): No days, so no rise. Should likely return -1, although the problem implies comparisons start from $i=1$.\n2. List with one element (`len(temps) == 1`): No previous day to compare against. No rise possible. Should return -1.\n\nImplementation plan:\n1. Initialize variables to track the maximum rise found so far and the corresponding index.\n2. Iterate from $i=1$ up to $\\text{len}(\\text{temps}) - 1$.\n3. Calculate the current rise: $R = temps[i] - temps[i-1]$.\n4. Check if $R > 0$. We only care about positive rises.\n5. Update the maximum rise and the index if:\n    a. $R$ is strictly greater than the current maximum rise.\n    b. (Implicitly handled by iterating forward) If $R$ is equal to the current maximum rise, we prefer the earlier index, so we only update if $R$ is *strictly* greater.\n\nLet's set up the tracking variables:\n`max_rise = -1` (Since we are looking for positive rises, initializing it to 0 or -1 works, but since we need to ensure *at least one* positive rise exists, starting with a value lower than any possible positive rise is safe. Since temperatures are small, the maximum possible rise is $50 - (-50) = 100$. A good starting point might be `max_rise = 0` and `result_index = -1`.)\n\nWait, if I initialize `max_rise = 0`, and the first rise is $R=5$, I update. If the max rise is $R=5$, and another day also has $R=5$, I keep the earlier index. This matches the requirement (\"If rises are equal, return the earlier day\").\n\nLet's refine the initialization and iteration:\n\nInitialize `max_rise = -1` (or a very small number, but since we only care about positive rises, starting tracking from -1 helps us check the final condition).\nInitialize `result_index = -1`.\n\nIterate $i$ from 1 to $N-1$:\n1. $R = temps[i] - temps[i-1]$.\n2. If $R > 0$:\n    a. If $R > max\\_rise$:\n        $max\\_rise = R$\n        $result\\_index = i$\n\nAfter the loop, `result_index` holds the index of the day with the biggest rise. If no positive rise occurred, `max_rise` remains $\\le 0$ (if initialized properly), and `result_index` remains -1.\n\nLet's trace Example 1: `temps = [3, 5, 4, 8, 9]`. $N=5$.\nInitial: `max_rise = -1`, `result_index = -1`.\n\ni = 1: $R = 5 - 3 = 2$.\n$2 > -1$. Update: `max_rise = 2`, `result_index = 1$.\n\ni = 2: $R = 4 - 5 = -1$. Skip.\n\ni = 3: $R = 8 - 4 = 4$.\n$4 > 2$. Update: `max_rise = 4`, `result_index = 3$.\n\ni = 4: $R = 9 - 8 = 1$.\n$1 \\ngtr 4$. Skip.\n\nEnd of loop. Return `result_index = 3$. (Matches Example 1 output).\n\nLet's trace Example 2: `temps = [5, 5, 2]`. $N=3$.\nInitial: `max_rise = -1`, `result_index = -1$.\n\ni = 1: $R = 5 - 5 = 0$. Skip (since we require $R > 0$).\n\ni = 2: $R = 2 - 5 = -3$. Skip.\n\nEnd of loop. Return `result_index = -1$. (Matches Example 2 output).\n\nHandle edge case: `temps = [10]`. $N=1$.\nLoop runs from 1 to 0 (doesn't run). Return `result_index = -1$. Correct.\n\nHandle edge case: `temps = []`. $N=0$.\nLoop runs from 1 to -1 (doesn't run). Return `result_index = -1$. Correct.\n\nThe logic seems sound and the complexity is $O(N)$, which is fast enough.\n\nThe implementation will follow this plan.",
+ "code": "def biggest_rise_day(temps: list[int]) -> int:\n    \"\"\"\n    가장 많이 오른 날의 인덱스를 반환합니다.\n    오른 폭이 같으면 더 이른 날을 반환합니다.\n    오른 날이 없으면 -1을 반환합니다.\n    \"\"\"\n    N = len(temps)\n    \n    # 0 또는 1개의 요소가 있다면, 비교할 날이 없으므로 -1 반환\n    if N < 2:\n        return -1\n    \n    # 최대 상승폭을 추적합니다. 초기값은 0 이하로 설정하여 양수인 상승폭만 고려합니다.\n    max_rise = -1\n    # 해당 최대 상승폭을 기록한 날짜 인덱스를 추적합니다.\n    result_index = -1\n    \n    # i=1 부터 N-1 까지 반복하며 전날과의 차이를 계산합니다.\n    for i in range(1, N):\n        current_rise = temps[i] - temps[i-1]\n        \n        # 상승폭이 0보다 커야 합니다.\n        if current_rise > 0:\n            # 현재 상승폭이 기록된 최대 상승폭보다 크다면 갱신합니다.\n            # (동일한 상승폭인 경우는 i가 더 크므로 갱신하지 않아 더 이른 날을 유지합니다.)\n            if current_rise > max_rise:\n                max_rise = current_rise\n                result_index = i\n                \n    return result_index\n"
+}

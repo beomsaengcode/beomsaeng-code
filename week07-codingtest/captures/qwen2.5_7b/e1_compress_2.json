@@ -1,0 +1,111 @@
+{
+ "model": "qwen2.5:7b",
+ "task": "e1_compress",
+ "level": "쉬움",
+ "run": 2,
+ "seed": 2,
+ "llm_sec": 4.5,
+ "test_sec": 0.7,
+ "tokens_in": 262,
+ "tokens_out": 183,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 659,
+ "passed": true,
+ "n_pass": 10,
+ "n_total": 10,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "빈 문자열",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "한 글자",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "두 번은 그대로",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "끝에 붙은 묶음",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "10개 이상 두 자리 수",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "번갈아",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "100만 글자 섞임",
+   "verdict": "pass",
+   "sec": 0.112,
+   "detail": ""
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "같은 글자 100만 개",
+   "verdict": "pass",
+   "sec": 0.08,
+   "detail": ""
+  }
+ ],
+ "fail": null,
+ "fail_detail": "",
+ "sample_ok": true,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 같은 글자 줄이기\n\n영어 소문자로만 된 문자열 s가 있습니다. 같은 글자가 3번 이상 이어지면 '개수+글자'로 줄이고, 1번이나 2번 이어지면 그대로 둡니다. 줄인 문자열을 돌려주세요.\n\n제한: 0 <= len(s) <= 1,000,000\n\n예 1: s = \"aaabcc\" -> \"3abcc\"\n예 2: s = \"zzzzzzzzzzzzk\" -> \"12zk\"\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef compress_runs(s: str) -> str:\n```"
+ },
+ "raw_output": "```python\ndef compress_runs(s: str) -> str:\n    if not s:\n        return \"\"\n    \n    result = []\n    count = 1\n    \n    for i in range(1, len(s)):\n        if s[i] == s[i-1]:\n            count += 1\n        else:\n            if count == 1:\n                result.append(s[i-1])\n            elif count == 2:\n                result.extend([s[i-1], s[i-1]])\n            else:\n                result.append(str(count) + s[i-1])\n            count = 1\n    \n    # Process the last group\n    if count == 1:\n        result.append(s[-1])\n    elif count == 2:\n        result.extend([s[-1], s[-1]])\n    else:\n        result.append(str(count) + s[-1])\n    \n    return ''.join(result)\n```",
+ "thinking": null,
+ "code": "def compress_runs(s: str) -> str:\n    if not s:\n        return \"\"\n    \n    result = []\n    count = 1\n    \n    for i in range(1, len(s)):\n        if s[i] == s[i-1]:\n            count += 1\n        else:\n            if count == 1:\n                result.append(s[i-1])\n            elif count == 2:\n                result.extend([s[i-1], s[i-1]])\n            else:\n                result.append(str(count) + s[i-1])\n            count = 1\n    \n    # Process the last group\n    if count == 1:\n        result.append(s[-1])\n    elif count == 2:\n        result.extend([s[-1], s[-1]])\n    else:\n        result.append(str(count) + s[-1])\n    \n    return ''.join(result)\n"
+}

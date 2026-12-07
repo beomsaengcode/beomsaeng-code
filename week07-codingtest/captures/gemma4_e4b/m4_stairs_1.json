@@ -1,0 +1,111 @@
+{
+ "model": "gemma4:e4b",
+ "task": "m4_stairs",
+ "level": "보통",
+ "run": 1,
+ "seed": 1,
+ "llm_sec": 14.4,
+ "test_sec": 1.7,
+ "tokens_in": 302,
+ "tokens_out": 2136,
+ "done_reason": "stop",
+ "retried": false,
+ "code_from": "block",
+ "code_chars": 954,
+ "passed": true,
+ "n_pass": 10,
+ "n_total": 10,
+ "tests": [
+  {
+   "i": 0,
+   "kind": "sample",
+   "note": "예 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 1,
+   "kind": "sample",
+   "note": "예 2",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 2,
+   "kind": "edge",
+   "note": "n = 0",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 3,
+   "kind": "edge",
+   "note": "n = 1",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 4,
+   "kind": "edge",
+   "note": "도착 칸이 부서짐",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 5,
+   "kind": "edge",
+   "note": "세 칸 연속 부서짐",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 6,
+   "kind": "edge",
+   "note": "같은 값 중복",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 7,
+   "kind": "edge",
+   "note": "나머지가 필요한 크기",
+   "verdict": "pass",
+   "sec": 0.0,
+   "detail": ""
+  },
+  {
+   "i": 8,
+   "kind": "big",
+   "note": "n = 50만",
+   "verdict": "pass",
+   "sec": 0.147,
+   "detail": ""
+  },
+  {
+   "i": 9,
+   "kind": "big",
+   "note": "n = 50만, 부서진 칸 10만",
+   "verdict": "pass",
+   "sec": 0.152,
+   "detail": ""
+  }
+ ],
+ "fail": null,
+ "fail_detail": "",
+ "sample_ok": true,
+ "big_tle_only": false,
+ "prompt": {
+  "system": "너는 코딩테스트를 푸는 개발자야. 문제를 읽고 파이썬 함수 하나를 ```python 코드 블록 하나에 담아 답해. 표준 라이브러리만 쓸 수 있어. 입력을 읽거나 출력하지 말고, 주어진 함수 모양 그대로 써.",
+  "user": "# 부서진 계단 오르기\n\n0번 칸에서 n번 칸까지 계단을 오릅니다. 한 번에 1칸, 2칸, 3칸 중 하나만큼 오를 수 있습니다. broken에 있는 칸은 부서져서 밟을 수 없습니다. n번 칸에 도착하는 방법의 수를 1,000,000,007로 나눈 나머지를 돌려주세요.\n\n제한: 0 <= n <= 500,000, 0 <= len(broken) <= 500,000, broken의 값은 1 이상 n 이하이고 같은 값이 여러 번 나올 수 있습니다.\n\n예 1: n = 4, broken = [] -> 7\n예 2: n = 4, broken = [2] -> 3\n\n시간 제한: 테스트 하나에 2초 (파이썬)\n\n함수 모양:\n```python\ndef count_stair_ways(n: int, broken: list[int]) -> int:\n```"
+ },
+ "raw_output": "```python\ndef count_stair_ways(n: int, broken: list[int]) -> int:\n    MOD = 1_000_000_007\n\n    if n == 0:\n        return 1\n\n    # Use a set for O(1) lookup of broken steps\n    forbidden_set = set(broken)\n\n    # dp[i] stores the number of ways to reach step i\n    dp = [0] * (n + 1)\n\n    # Base case: There is 1 way to reach step 0 (by starting there)\n    dp[0] = 1\n\n    for i in range(1, n + 1):\n        # If the current step is broken, the number of ways to reach it is 0.\n        if i in forbidden_set:\n            dp[i] = 0\n            continue\n\n        # Calculate dp[i] based on the allowed moves (from i-1, i-2, i-3)\n        ways = 0\n\n        # Coming from i - 1\n        if i >= 1:\n            ways = (ways + dp[i - 1]) % MOD\n\n        # Coming from i - 2\n        if i >= 2:\n            ways = (ways + dp[i - 2]) % MOD\n\n        # Coming from i - 3\n        if i >= 3:\n            ways = (ways + dp[i - 3]) % MOD\n        \n        dp[i] = ways\n\n    return dp[n]\n```",
+ "thinking": "Let's break down the thought process for solving this dynamic programming problem.\n\n1.  **Understanding the Problem:**\n    *   We need to find the number of ways to get from step 0 to step $N$.\n    *   Allowed moves: +1, +2, or +3 steps.\n    *   Constraint: Certain steps (listed in `broken`) cannot be landed on.\n    *   The result must be modulo $1,000,000,007$.\n    *   Constraints: $N$ and the number of broken steps can be up to 500,000. This suggests an $O(N)$ or $O(N \\log N)$ solution is required.\n\n2.  **Initial Approach (Standard DP - No Broken Steps):**\n    *   Let $DP[i]$ be the number of ways to reach step $i$.\n    *   To reach $i$, we must have come from $i-1$, $i-2$, or $i-3$.\n    *   $DP[i] = DP[i-1] + DP[i-2] + DP[i-3]$.\n    *   Base cases: $DP[0] = 1$ (We start here). $DP[1] = 1$, $DP[2] = 2$, $DP[3] = 4$.\n    *   This is a classic Fibonacci-like sequence problem.\n\n3.  **Incorporating the Constraint (Broken Steps):**\n    *   If a step $k$ is broken, we cannot land on it.\n    *   If $k$ is broken, $DP[k]$ must be 0.\n    *   However, this simple modification is insufficient. If we set $DP[k]=0$, we need to ensure that $DP[k]$ doesn't contribute to $DP[k+1]$, $DP[k+2]$, or $DP[k+3]$.\n\n4.  **Refining the DP State (Handling Exclusions):**\n    *   Let's define the set of forbidden positions, $B$.\n    *   If $i \\in B$, then $DP[i] = 0$.\n    *   If $i \\notin B$, then $DP[i] = DP[i-1] + DP[i-2] + DP[i-3]$.\n\n    *   *Crucial Edge Case Check:* If $i$ is broken, $DP[i]=0$. But if $i$ is *not* broken, its count depends on the ways to reach $i-1, i-2, i-3$. If any of those predecessors were broken, their respective $DP$ values would already be 0, so the calculation handles it naturally.\n\n    *   *Example Check (N=4, Broken=[2]):*\n        *   $DP[0] = 1$\n        *   $DP[1] = DP[0] = 1$ (Not broken)\n        *   $DP[2]$ (Broken) = 0\n        *   $DP[3]$ (Not broken) = $DP[2] + DP[1] + DP[0] = 0 + 1 + 1 = 2$.\n            *   (Paths: 0->1->3, 0->3 - Wait, 0->3 is +3. 0->1->2->3 is invalid because 2 is broken. Paths: 0->1->3. Wait, 0->3 is one way. 0->1->3 is another. Total 2. Correct.)\n        *   $DP[4]$ (Not broken) = $DP[3] + DP[2] + DP[1] = 2 + 0 + 1 = 3$.\n            *   (Paths: 0->1->3->4, 0->3->4, 0->1->2->4 (invalid because 2 is broken).\n            *   Let's verify the 3 paths:\n                1. 0 -> 1 -> 3 -> 4\n                2. 0 -> 3 -> 4\n                3. 0 -> 1 -> 4 (Invalid jump: 1 to 4 is +3. Wait, 0->1->4? No, 0->1 (1 step), then need 3 more. Can jump 3. Yes. 0->1->4)\n            *   Wait, my manual counting is confusing. Let's trust the DP formulation: $DP[4] = DP[3] + DP[2] + DP[1]$.\n            *   $DP[3]=2$. Ways to reach 3: (0,1,3) and (0,3).\n            *   From 3: 2 ways to reach 4. (0,1,3,4) and (0,3,4).\n            *   From 2: 0 ways.\n            *   From 1: 1 way to reach 4. (0,1,4).\n            *   Total = 2 + 0 + 1 = 3. This matches Example 2.\n\n5.  **Implementation Details & Optimization:**\n\n    *   **Modulus:** $M = 1,000,000,007$. All additions must be modulo $M$.\n    *   **Pre-processing:** Convert `broken` into a quick lookup structure (like a set) for $O(1)$ checking. Since $N$ is up to 500,000, this is efficient.\n    *   **DP Array Size:** Needs to be $N+1$.\n    *   **Time Complexity:** We iterate from $i=0$ to $N$. Each step is $O(1)$. Total complexity is $O(N + |Broken|)$, which is acceptable for $N=500,000$.\n\n6.  **Step-by-Step Code Construction (Mental Check):**\n\n    *   Initialize `MOD = 1000000007`.\n    *   Create `forbidden_set` from `broken`.\n    *   Create `dp` array of size $N+1$, initialized to 0.\n    *   $DP[0] = 1$. (We start at 0, and 0 is never broken because the constraints state broken steps are 1 to N).\n    *   Loop $i$ from 1 to $N$:\n        *   If $i$ is in `forbidden_set`:\n            *   $DP[i] = 0$. (Skip calculation)\n        *   Else:\n            *   $ways = 0$\n            *   If $i \\ge 1$: $ways = (ways + DP[i-1]) \\pmod M$.\n            *   If $i \\ge 2$: $ways = (ways + DP[i-2]) \\pmod M$.\n            *   If $i \\ge 3$: $ways = (ways + DP[i-3]) \\pmod M$.\n            *   $DP[i] = ways$.\n\n7.  **Final Review of Constraints/Edge Cases:**\n    *   $N=0$: $DP[0]=1$. If $N=0$, the loop doesn't run, returns $DP[0]=1$. (If we define \"ways to reach 0 from 0\" as 1, this is correct).\n    *   All steps broken: If $N=4, broken=[1, 2, 3, 4]$. $DP[0]=1$. $DP[1]=0$. $DP[2]=0$. $DP[3]=0$. $DP[4]=0$. Correct.\n    *   No broken steps: Should revert to $DP[i] = DP[i-1] + DP[i-2] + DP[i-3]$. (Standard case works).\n\nThis DP approach is robust and efficient enough for the given constraints. (Self-correction: Make sure the modular arithmetic is applied after every addition).",
+ "code": "def count_stair_ways(n: int, broken: list[int]) -> int:\n    MOD = 1_000_000_007\n\n    if n == 0:\n        return 1\n\n    # Use a set for O(1) lookup of broken steps\n    forbidden_set = set(broken)\n\n    # dp[i] stores the number of ways to reach step i\n    dp = [0] * (n + 1)\n\n    # Base case: There is 1 way to reach step 0 (by starting there)\n    dp[0] = 1\n\n    for i in range(1, n + 1):\n        # If the current step is broken, the number of ways to reach it is 0.\n        if i in forbidden_set:\n            dp[i] = 0\n            continue\n\n        # Calculate dp[i] based on the allowed moves (from i-1, i-2, i-3)\n        ways = 0\n\n        # Coming from i - 1\n        if i >= 1:\n            ways = (ways + dp[i - 1]) % MOD\n\n        # Coming from i - 2\n        if i >= 2:\n            ways = (ways + dp[i - 2]) % MOD\n\n        # Coming from i - 3\n        if i >= 3:\n            ways = (ways + dp[i - 3]) % MOD\n        \n        dp[i] = ways\n\n    return dp[n]\n"
+}
