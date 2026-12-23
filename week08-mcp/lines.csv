@@ -1,0 +1,15 @@
+﻿tool,mcp_server_lines,mcp_client_lines_changed,mcp_client_name_mentions,direct_tool_block_lines,direct_extra_lines,direct_name_mentions_outside_block
+find_employee,3,0,0,2,2,2
+leave_balance,3,0,0,2,2,2
+list_rooms,3,0,0,1,2,2
+book_room,8,0,0,6,2,2
+search_policy,3,0,0,2,2,2
+lunch_menu,3,0,0,1,2,2
+합계,23,0,0,14,12,12
+
+file,nonblank_lines
+server.py,52
+mcp_client.py,66
+handwritten.py,73
+company.py,55
+evil_server.py,22

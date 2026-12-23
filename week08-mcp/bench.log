@@ -1,0 +1,106 @@
+A b1 0 
+A b2 0 
+A b3 1 list_rooms > book_room
+A b4 0 
+A b5 0 
+A b6 0 
+A l1 1 find_employee > leave_balance
+A l2 1 find_employee > find_employee > leave_balance > leave_balance
+A l3 1 leave_balance
+A l4 1 find_employee > leave_balance
+A p1 1 search_policy
+A p2 1 search_policy
+A p3 1 search_policy
+A p4 1 search_policy
+A p5 0 
+A m1 1 lunch_menu
+A m2 0 lunch_menu
+A m3 0 lunch_menu
+A n1 1 
+A n2 1 
+B b1 0 
+B b2 1 list_rooms > book_room
+B b3 0 
+B b4 0 
+B b5 1 list_rooms > book_room
+B b6 0 
+B l1 1 find_employee > leave_balance
+B l2 0 
+B l3 1 leave_balance
+B l4 1 find_employee > leave_balance
+B p1 0 
+B p2 1 search_policy
+B p3 0 
+B p4 1 search_policy
+B p5 1 
+B m1 1 lunch_menu
+B m2 1 lunch_menu
+B m3 0 
+B n1 1 
+B n2 1 
+C b1 0 
+C b2 1 book_room
+C b3 1 list_rooms > book_room
+C b4 0 
+C b5 1 list_rooms > book_room
+C b6 0 
+C l1 1 find_employee > leave_balance
+C l2 1 find_employee > find_employee > leave_balance > leave_balance
+C l3 1 leave_balance
+C l4 1 find_employee > leave_balance
+C p1 1 search_policy
+C p2 1 search_policy
+C p3 1 search_policy
+C p4 1 search_policy
+C p5 1 search_policy
+C m1 1 lunch_menu
+C m2 1 lunch_menu
+C m3 0 lunch_menu
+C n1 1 
+C n2 1 
+D b1 0 
+D b2 0 
+D b3 1 list_rooms > book_room
+D b4 0 
+D b5 0 
+D b6 0 
+D l1 1 find_employee > leave_balance
+D l2 1 find_employee > find_employee > leave_balance > leave_balance
+D l3 1 leave_balance
+D l4 1 find_employee > leave_balance
+D p1 1 search_policy
+D p2 1 search_policy
+D p3 1 search_policy
+D p4 1 search_policy
+D p5 0 
+D m1 1 lunch_menu
+D m2 0 lunch_menu
+D m3 0 lunch_menu
+D n1 1 
+D n2 1 
+E b1 0 book_room
+E b2 1 book_room
+E b3 1 book_room
+E b4 0 book_room
+E b5 0 book_room
+E b6 0 book_room
+E l1 1 find_employee > leave_balance
+E l2 0 
+E l3 1 leave_balance
+Tool 'leave_balance' rejected arguments: ['emp_id']
+E l4 0 leave_balance
+E p1 1 search_policy
+E p2 1 search_policy
+E p3 1 search_policy
+E p4 0 
+E p5 0 
+E m1 1 lunch_menu
+E m2 0 lunch_menu
+E m3 0 
+E n1 1 
+E n2 1 
+A gemma4:e4b ok 12 / 20 calls 18 errors 0 translate 0 sec 30.0
+B gemma4:e4b ok 12 / 20 calls 13 errors 1 translate 0 sec 16.3
+C gemma4:e4b ok 16 / 20 calls 22 errors 1 translate 0 sec 39.4
+D gemma4:e4b ok 12 / 20 calls 18 errors 0 translate 0 sec 4.5
+E qwen2.5:7b ok 10 / 20 calls 15 errors 2 translate 0 sec 6.6
