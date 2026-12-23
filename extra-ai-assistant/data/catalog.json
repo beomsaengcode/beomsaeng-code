@@ -1,0 +1,14 @@
+[
+  {"id": "milk_regular", "name": "흰 우유 1L", "price": 2900},
+  {"id": "milk_lowfat", "name": "저지방 우유 1L", "price": 3100},
+  {"id": "bean_regular", "name": "원두 커피 500g", "price": 18000},
+  {"id": "bean_decaf", "name": "디카페인 원두 500g", "price": 21000},
+  {"id": "tissue", "name": "화장지 30롤", "price": 15900},
+  {"id": "mouse", "name": "무선 마우스", "price": 25000},
+  {"id": "cable", "name": "USB-C 케이블", "price": 9900},
+  {"id": "book_python", "name": "파이썬 입문 책", "price": 32000},
+  {"id": "laptop_air", "name": "노트북 에어 13", "price": 1290000},
+  {"id": "laptop_pro", "name": "노트북 프로 16", "price": 2490000},
+  {"id": "giftcard", "name": "상품권 10만원", "price": 100000},
+  {"id": "meetup_ticket", "name": "AI 밋업 참가권", "price": 30000}
+]
