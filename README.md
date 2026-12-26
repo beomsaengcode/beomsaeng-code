@@ -3,20 +3,20 @@
 [범생코드](https://beomsaengcode.github.io) 영상에 나온 코드를 직접 돌려 보는 저장소입니다.
 매주 AI 주제 하나와 개발 기초 하나를 구조도로 보고, 여기서 실행하고, 실습으로 손에 익힙니다.
 
-## AI 엔지니어 10주
+## AI 엔지니어 공부 순서
 
 | 주 | AI | 개발 기초 | 폴더 |
 |---|---|---|---|
 | 01 | LLM API | API · HTTP | [week01-llm-api](week01-llm-api) |
-| 02 | RAG 기본 | 임베딩 | |
-| 03 | RAG 품질 | DB 인덱스 | |
-| 04 | 도구 호출 | JSON 스키마 | |
-| 05 | 에이전트 | 상태 기계 | |
-| 06 | MCP | 프로토콜 | |
-| 07 | 평가 | 테스트 · CI | |
-| 08 | 관측 · 비용 | MSA | |
-| 09 | 인젝션 방어 | 보안 | |
-| 10 | 배포 · 캡스톤 | Docker | |
+| 02 | RAG 기본 | 임베딩 | [week02-rag](week02-rag) |
+| 03 | RAG 품질 | 벡터 · 키워드 검색 | [week03-retrieval](week03-retrieval) |
+| 05 | 평가 | 채점 | [week05-grading](week05-grading) |
+| 06 | 에이전트 | 도구 호출 | [week06-agent](week06-agent) |
+| 07 | AI 코딩 | 테스트 | [week07-codingtest](week07-codingtest) |
+| 08 | MCP | 프로토콜 | [week08-mcp](week08-mcp) |
+| 09 | 관측 · 비용 | 캐시 | [week09-observe](week09-observe) |
+| 10 | 인젝션 방어 | 보안 | |
+| 11 | 배포 | Docker | |
 
 번외: [내 PC로 노래 만들기](extra-ai-song) (ACE-Step 1.5)
 

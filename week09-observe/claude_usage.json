@@ -1,0 +1,115 @@
+{
+ "언제": "2026-12-24 07:12",
+ "며칠": 14,
+ "세션": 634,
+ "합계": {
+  "input_tokens": 384760,
+  "cache_creation_input_tokens": 164761566,
+  "cache_read_input_tokens": 5416513371,
+  "output_tokens": 36686150,
+  "calls": 32923,
+  "cache_5m": 77077803
+ },
+ "한 번 부를 때 읽는 양 중앙값": 155047,
+ "가장 큰 한 번": 372157,
+ "대화 크기별": {
+  "10만 아래": {
+   "input_tokens": 26609,
+   "cache_creation_input_tokens": 53592323,
+   "cache_read_input_tokens": 497171388,
+   "output_tokens": 9262988,
+   "calls": 7306,
+   "cache_5m": 40726331
+  },
+  "10만~20만": {
+   "input_tokens": 105469,
+   "cache_creation_input_tokens": 69402213,
+   "cache_read_input_tokens": 2031655767,
+   "output_tokens": 16744814,
+   "calls": 14453,
+   "cache_5m": 25090610
+  },
+  "20만 넘음": {
+   "input_tokens": 252682,
+   "cache_creation_input_tokens": 41767030,
+   "cache_read_input_tokens": 2887686216,
+   "output_tokens": 10678348,
+   "calls": 11164,
+   "cache_5m": 11260862
+  }
+ },
+ "모델별": {
+  "claude-opus-5-6": {
+   "input_tokens": 8672,
+   "cache_creation_input_tokens": 35430399,
+   "cache_read_input_tokens": 628019296,
+   "output_tokens": 8352543,
+   "calls": 3906,
+   "cache_5m": 7446323
+  },
+  "claude-fable-5-2": {
+   "input_tokens": 5634,
+   "cache_creation_input_tokens": 14442760,
+   "cache_read_input_tokens": 369169434,
+   "output_tokens": 3752783,
+   "calls": 2607,
+   "cache_5m": 6007530
+  },
+  "claude-opus-5-5": {
+   "input_tokens": 369736,
+   "cache_creation_input_tokens": 109133328,
+   "cache_read_input_tokens": 4410220041,
+   "output_tokens": 24002801,
+   "calls": 26060,
+   "cache_5m": 57868871
+  },
+  "claude-haiku-5-5": {
+   "input_tokens": 464,
+   "cache_creation_input_tokens": 3310606,
+   "cache_read_input_tokens": 5351370,
+   "output_tokens": 408054,
+   "calls": 227,
+   "cache_5m": 3310606
+  },
+  "claude-sonnet-5-6": {
+   "input_tokens": 12,
+   "cache_creation_input_tokens": 66014,
+   "cache_read_input_tokens": 48881,
+   "output_tokens": 4693,
+   "calls": 5,
+   "cache_5m": 66014
+  },
+  "claude-sonnet-5-5": {
+   "input_tokens": 242,
+   "cache_creation_input_tokens": 2378459,
+   "cache_read_input_tokens": 3704349,
+   "output_tokens": 165276,
+   "calls": 118,
+   "cache_5m": 2378459
+  }
+ },
+ "글자 수": {
+  "사람이 쓴 말과 안내문": 7878413,
+  "모델이 한 말": 4745966,
+  "도구 부르는 글": 31931339,
+  "도구가 돌려준 결과": 71136256,
+  "그림 장수": 4178
+ },
+ "도구별 돌려준 글자": {
+  "Bash": 45013276,
+  "Read": 12394194,
+  "WebFetch": 5242125,
+  "WebSearch": 3397263,
+  "다른 도구": 2041169,
+  "Grep": 1012530,
+  "Agent": 701715,
+  "PowerShell": 595079,
+  "Glob": 137005,
+  "Write": 135064
+ },
+ "1시간 넘게 쉬고 다시 쓴 것": {
+  "번": 160,
+  "다시 쓴 토큰": 20533116
+ },
+ "큰 세션 5개 몫": 0.5318916153222705
+}
