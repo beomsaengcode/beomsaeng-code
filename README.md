@@ -15,7 +15,7 @@
 | 07 | AI 코딩 | 테스트 | [week07-codingtest](week07-codingtest) |
 | 08 | MCP | 프로토콜 | [week08-mcp](week08-mcp) |
 | 09 | 관측 · 비용 | 캐시 | [week09-observe](week09-observe) |
-| 10 | 인젝션 방어 | 보안 | |
+| 10 | 인젝션 방어 | 보안 | [week10-guard](week10-guard) |
 | 11 | 배포 | Docker | |
 
 번외: [내 PC로 노래 만들기](extra-ai-song) (ACE-Step 1.5)
